@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 08 · Juicio Contencioso Administrativo — IGT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mintrab: {
+              dark: '#16233B',
+              bg: '#F4F7F9',
+              text: '#475569',
+              border: '#E2E8F0',
+              primary: '#2563EB',
+              sidebar: '#141d47',
+              sidebarActive: '#2a3a86'
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: #F4F7F9; }
+    [x-cloak] { display: none !important; }
+    @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .animate-slideIn { animation: slideIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fadeIn { animation: fadeIn 0.25s ease-out; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .dropzone { border: 2px dashed #cbd5e1; transition: all 0.2s; }
+    .dropzone:hover { border-color: #2563EB; background: #EFF6FF; }
+  </style>
+  <script>
+    window.sistemaIGT = function () {
+      const HOY = '13/07/2026';
+      const HORA = '10:24';
+      const seedExpedientes = [
+        {
+          id: 1,
+          adjudicacion: 'R-0101-00189-2025',
+          resolucion: 'RI1-R-0101-00089-2025',
+          patrono: 'CORPORACIÓN CNM, S.A.',
+          tipoEntidad: 'Persona Jurídica',
+          cui: 'NIT 8459123-K',
+          monto: 'Q 35,650.81',
+          direccion: '7ma Avenida 12-23 Zona 9, Guatemala',
+          departamento: 'Guatemala',
+          municipio: 'Guatemala',
+          delegacion: 'GUATEMALA',
+          estado: 'por_recibir',
+          fases: {
+            recepcion: { denunciante: 'Wilfredo Estuardo Juárez López', cui: '3003 07543 0101', email: 'wjuarez@correo.gt', nacimiento: '06/10/1997', sexo: 'Masculino', estadoCivil: 'Soltero(a)', ocupacion: 'Programador', pueblo: 'Ladino', idioma: 'Español', direccion: '7ma Ave 3-33 Zona 9', empresa: 'CORPORACIÓN CNM, S.A.', nit: '8459123-K', tipoEmpresa: 'Sociedad Anónima', sector: 'Formal', actividad: 'Comercio al por mayor', delegacion: 'GUATEMALA', tipoDenuncia: 'INDIVIDUAL', origen: 'EN LÍNEA', proceso: 'DESPIDO O RENUNCIA', motivos: ['DESPIDOS'], submotivos: ['NOTIFICAR DESPIDO INDIRECTO'], manifestacion: 'Se realizó un despido injustificado sin pago de prestaciones laborales adeudadas.', documentos: ['denuncia_firmada.pdf', 'constancia_laboral.pdf'] },
+            inspeccion: { acta: 'ACT-2026-04471', inspector: 'María Fernanda López González', fecha: '18/06/2026', resultado: 'Con hallazgos' },
+            verificacion: { acta: 'VER-2026-04471', verificador: 'Luis Enrique Barrios', fecha: '25/06/2026', plazo: '7 días', resultado: 'Incumplimiento verificado', observaciones: 'El empleador no acreditó el pago de prestaciones.' },
+            sancion: { resolucion: 'RI1-R-0101-00089-2025', fechaEmision: '30/06/2026', monto: 'Q 35,650.81', baseLegal: 'Art. 272 inciso e) Código de Trabajo', firmante: 'Inspector General de Trabajo' },
+            notificacionSancion: { exitosa: 'Sí', fecha: '05/07/2026', hora: '09:42', notificador: 'Notificador IGT-014', recibe: 'Carlos Aguilar Ramírez', cui: '2589 47123 0101', cargo: 'Propietario', vencimiento3M: '05/10/2026' },
+            recursoRevocatoria: { numeroResolucionSG: 'RES-SG-2026-00341', fechaResolucion: '02/09/2026', sentido: 'Sin lugar', firmante: 'Secretaría General MINTRAB' },
+            notificacionRevocatoria: { fecha: '10/09/2026', hora: '11:20', notificador: 'Notificador SG-007', recibe: 'Carlos Aguilar Ramírez', cui: '2589 47123 0101', cargo: 'Propietario' }
+          },
+          documentosContencioso: [],
+          actuaciones: [],
+          recepcionContencioso: null
+        },
+        {
+          id: 2,
+          adjudicacion: 'R-0102-00234-2025',
+          resolucion: 'RI1-R-0102-00112-2025',
+          patrono: 'DISTRIBUIDORA EL PARAÍSO, S.A.',
+          tipoEntidad: 'Persona Jurídica',
+          cui: 'NIT 5643218-1',
+          monto: 'Q 18,420.00',
+          direccion: 'Calzada Roosevelt 24-15 Zona 11, Guatemala',
+          departamento: 'Guatemala',
+          municipio: 'Mixco',
+          delegacion: 'GUATEMALA',
+          estado: 'recibido',
+          fases: {
+            recepcion: { denunciante: 'Ana Lucía Morales Xoc', cui: '1998 34521 0108', email: 'amorales@correo.gt', nacimiento: '15/03/1992', sexo: 'Femenino', estadoCivil: 'Casada', ocupacion: 'Cajera', pueblo: 'Maya Kaqchikel', idioma: 'Español', direccion: 'Colonia La Reformita Zona 12', empresa: 'DISTRIBUIDORA EL PARAÍSO, S.A.', nit: '5643218-1', tipoEmpresa: 'Sociedad Anónima', sector: 'Formal', actividad: 'Comercio al por mayor de bebidas', delegacion: 'GUATEMALA', tipoDenuncia: 'INDIVIDUAL', origen: 'PRESENCIAL', proceso: 'DESPIDO O RENUNCIA', motivos: ['DESPIDOS'], submotivos: ['DESPIDO SIN CAUSA JUSTIFICADA'], manifestacion: 'Fue despedida sin previo aviso ni pago de indemnización tras 4 años de servicio.', documentos: ['denuncia_amorales.pdf'] },
+            inspeccion: { acta: 'ACT-2026-04502', inspector: 'Jorge Ramiro Herrera', fecha: '20/06/2026', resultado: 'Con hallazgos' },
+            verificacion: { acta: 'VER-2026-04502', verificador: 'Sonia Hernández', fecha: '28/06/2026', plazo: '7 días', resultado: 'Incumplimiento verificado', observaciones: 'No hubo pago voluntario en el plazo otorgado.' },
+            sancion: { resolucion: 'RI1-R-0102-00112-2025', fechaEmision: '02/07/2026', monto: 'Q 18,420.00', baseLegal: 'Art. 272 inciso e) Código de Trabajo', firmante: 'Inspector General de Trabajo' },
+            notificacionSancion: { exitosa: 'Sí', fecha: '08/07/2026', hora: '14:15', notificador: 'Notificador IGT-021', recibe: 'Rosa Elena Fuentes', cui: '3312 55480 0101', cargo: 'Administradora', vencimiento3M: '08/10/2026' },
+            recursoRevocatoria: { numeroResolucionSG: 'RES-SG-2026-00378', fechaResolucion: '05/09/2026', sentido: 'Sin lugar', firmante: 'Secretaría General MINTRAB' },
+            notificacionRevocatoria: { fecha: '12/09/2026', hora: '10:05', notificador: 'Notificador SG-011', recibe: 'Rosa Elena Fuentes', cui: '3312 55480 0101', cargo: 'Administradora' }
+          },
+          documentosContencioso: [
+            { id: 'd2-1', tipo: 'demanda', nombre: 'Demanda_ContenciosoAdmin_R-0102-00234-2025.pdf', fecha: '01/07/2026', tamano: '412 KB' }
+          ],
+          actuaciones: [],
+          recepcionContencioso: { cui: '9988 12345 0101', recibe: 'Licda. Ana Ramírez (Ventanilla)', fecha: '01/07/2026', hora: '09:18', observaciones: 'Demanda recibida en tiempo y forma.' }
+        },
+        {
+          id: 3,
+          adjudicacion: 'R-0201-00087-2025',
+          resolucion: 'RI1-R-0201-00033-2025',
+          patrono: 'AGROINDUSTRIAS DEL SUR, S.A.',
+          tipoEntidad: 'Persona Jurídica',
+          cui: 'NIT 7712398-6',
+          monto: 'Q 62,150.00',
+          direccion: 'Km 118 Carretera al Pacífico, Escuintla',
+          departamento: 'Escuintla',
+          municipio: 'Escuintla',
+          delegacion: 'ESCUINTLA',
+          estado: 'en_seguimiento',
+          fases: {
+            recepcion: { denunciante: 'Diego Alberto Sagastume', cui: '2145 88712 0501', email: 'dsagastume@correo.gt', nacimiento: '22/07/1988', sexo: 'Masculino', estadoCivil: 'Soltero(a)', ocupacion: 'Operario', pueblo: 'Ladino', idioma: 'Español', direccion: 'Colonia Nueva Concepción Escuintla', empresa: 'AGROINDUSTRIAS DEL SUR, S.A.', nit: '7712398-6', tipoEmpresa: 'Sociedad Anónima', sector: 'Formal', actividad: 'Cultivo de caña de azúcar', delegacion: 'ESCUINTLA', tipoDenuncia: 'INDIVIDUAL', origen: 'PRESENCIAL', proceso: 'PRESTACIONES', motivos: ['PAGO DE PRESTACIONES'], submotivos: ['NO PAGO DE INDEMNIZACIÓN'], manifestacion: 'La empresa no pagó indemnización ni vacaciones acumuladas al despedirlo tras 8 años.', documentos: ['denuncia_dsagastume.pdf', 'contrato_laboral.pdf'] },
+            inspeccion: { acta: 'ACT-2026-04120', inspector: 'Roberto Ixcoy Cua', fecha: '10/05/2026', resultado: 'Con hallazgos' },
+            verificacion: { acta: 'VER-2026-04120', verificador: 'Andrea Marroquín', fecha: '19/05/2026', plazo: '7 días', resultado: 'Incumplimiento verificado', observaciones: 'La empresa manifestó desacuerdo con el monto.' },
+            sancion: { resolucion: 'RI1-R-0201-00033-2025', fechaEmision: '25/05/2026', monto: 'Q 62,150.00', baseLegal: 'Art. 272 inciso e) Código de Trabajo', firmante: 'Inspector General de Trabajo' },
+            notificacionSancion: { exitosa: 'Sí', fecha: '30/05/2026', hora: '10:30', notificador: 'Notificador IGT-005', recibe: 'Fernando Gutiérrez', cui: '1122 33445 0501', cargo: 'Gerente General', vencimiento3M: '30/08/2026' },
+            recursoRevocatoria: { numeroResolucionSG: 'RES-SG-2026-00298', fechaResolucion: '20/08/2026', sentido: 'Sin lugar', firmante: 'Secretaría General MINTRAB' },
+            notificacionRevocatoria: { fecha: '28/08/2026', hora: '09:45', notificador: 'Notificador SG-002', recibe: 'Fernando Gutiérrez', cui: '1122 33445 0501', cargo: 'Gerente General' }
+          },
+          documentosContencioso: [
+            { id: 'd3-1', tipo: 'demanda', nombre: 'Demanda_ContenciosoAdmin_R-0201-00087-2025.pdf', fecha: '15/06/2026', tamano: '523 KB' },
+            { id: 'd3-2', tipo: 'anexo', nombre: 'Poder_Judicial_Mandatario.pdf', fecha: '15/06/2026', tamano: '198 KB' }
+          ],
+          actuaciones: [
+            { id: 'a3-1', tipo: 'Certificación del expediente', fechaRecepcion: '22/06/2026', observacion: 'Se remitió la certificación completa del expediente administrativo al Tribunal de lo Contencioso Administrativo. Se espera resolución de trámite.', archivo: 'Certificacion_Expediente_R-0201-00087.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '22/06/2026', hora: '11:30' },
+            { id: 'a3-2', tipo: 'Resolución judicial de trámite', fechaRecepcion: '01/07/2026', observacion: 'El Tribunal admitió a trámite la demanda y otorga 15 días para contestar. Se procederá con la contestación en el plazo indicado.', archivo: 'Resolucion_Tramite_TCA_2026-0489.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '01/07/2026', hora: '15:22' },
+            { id: 'a3-3', tipo: 'Contestación de la demanda', fechaRecepcion: '10/07/2026', observacion: 'Se presentó memorial de contestación oponiendo las excepciones correspondientes y ratificando la resolución sancionatoria.', archivo: 'Contestacion_Demanda_TCA_2026-0489.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '10/07/2026', hora: '16:40' }
+          ],
+          recepcionContencioso: { cui: '2145 88712 0501', recibe: 'Licda. Ana Ramírez (Ventanilla)', fecha: '15/06/2026', hora: '11:02', observaciones: 'Demanda presentada por mandatario judicial acreditado.' }
+        },
+        {
+          id: 4,
+          adjudicacion: 'R-0301-00056-2025',
+          resolucion: 'RI1-R-0301-00021-2025',
+          patrono: 'TEXTILES QUETZALTECOS, S.A.',
+          tipoEntidad: 'Persona Jurídica',
+          cui: 'NIT 3348871-2',
+          monto: 'Q 24,300.00',
+          direccion: '5ta Calle 8-45 Zona 3, Quetzaltenango',
+          departamento: 'Quetzaltenango',
+          municipio: 'Quetzaltenango',
+          delegacion: 'QUETZALTENANGO',
+          estado: 'recibido',
+          fases: {
+            recepcion: { denunciante: 'Silvia Patricia Chan Xuc', cui: '2003 44571 0901', email: 'schan@correo.gt', nacimiento: '11/11/1995', sexo: 'Femenino', estadoCivil: 'Soltera', ocupacion: 'Operaria textil', pueblo: 'Maya K\'iche\'', idioma: 'K\'iche\'/Español', direccion: 'Cantón Xecaracoj Quetzaltenango', empresa: 'TEXTILES QUETZALTECOS, S.A.', nit: '3348871-2', tipoEmpresa: 'Sociedad Anónima', sector: 'Formal', actividad: 'Fabricación de productos textiles', delegacion: 'QUETZALTENANGO', tipoDenuncia: 'INDIVIDUAL', origen: 'EN LÍNEA', proceso: 'DESPIDO O RENUNCIA', motivos: ['DESPIDOS'], submotivos: ['DESPIDO POR EMBARAZO'], manifestacion: 'Fue despedida al informar su estado de gestación, sin pago de prestaciones.', documentos: ['denuncia_schan.pdf', 'constancia_medica.pdf'] },
+            inspeccion: { acta: 'ACT-2026-04331', inspector: 'Marta Elena Sicán', fecha: '02/06/2026', resultado: 'Con hallazgos' },
+            verificacion: { acta: 'VER-2026-04331', verificador: 'Carlos Ochoa', fecha: '11/06/2026', plazo: '7 días', resultado: 'Incumplimiento verificado', observaciones: 'La empresa no acreditó reinstalación ni pago.' },
+            sancion: { resolucion: 'RI1-R-0301-00021-2025', fechaEmision: '15/06/2026', monto: 'Q 24,300.00', baseLegal: 'Art. 272 inciso e) Código de Trabajo', firmante: 'Inspector General de Trabajo' },
+            notificacionSancion: { exitosa: 'Sí', fecha: '20/06/2026', hora: '11:00', notificador: 'Notificador IGT-032', recibe: 'Luis Alberto Reyes', cui: '4455 66778 0901', cargo: 'Contador', vencimiento3M: '20/09/2026' },
+            recursoRevocatoria: { numeroResolucionSG: 'RES-SG-2026-00312', fechaResolucion: '01/09/2026', sentido: 'Sin lugar', firmante: 'Secretaría General MINTRAB' },
+            notificacionRevocatoria: { fecha: '08/09/2026', hora: '13:15', notificador: 'Notificador SG-018', recibe: 'Luis Alberto Reyes', cui: '4455 66778 0901', cargo: 'Contador' }
+          },
+          documentosContencioso: [
+            { id: 'd4-1', tipo: 'demanda', nombre: 'Documento_Incorrecto.pdf', fecha: '02/07/2026', tamano: '287 KB' }
+          ],
+          actuaciones: [],
+          recepcionContencioso: { cui: '2003 44571 0901', recibe: 'Licda. Ana Ramírez (Ventanilla)', fecha: '02/07/2026', hora: '10:30', observaciones: 'Demanda ingresada por mandatario.' }
+        },
+        {
+          id: 5,
+          adjudicacion: 'R-0401-00098-2025',
+          resolucion: 'RI1-R-0401-00047-2025',
+          patrono: 'CONSTRUCTORA DEL NORTE, S.A.',
+          tipoEntidad: 'Persona Jurídica',
+          cui: 'NIT 6621458-9',
+          monto: 'Q 45,800.00',
+          direccion: '3ra Avenida 15-22 Zona 1, Cobán, Alta Verapaz',
+          departamento: 'Alta Verapaz',
+          municipio: 'Cobán',
+          delegacion: 'ALTA VERAPAZ',
+          estado: 'con_sentencia',
+          sentencia: { sentido: 'Sin lugar', montoModificado: null, resumen: 'El Tribunal declaró sin lugar la demanda y confirmó la resolución sancionatoria en su totalidad.' },
+          fases: {
+            recepcion: { denunciante: 'Marcelino Chub Caal', cui: '1876 33221 1601', email: 'mchub@correo.gt', nacimiento: '05/02/1980', sexo: 'Masculino', estadoCivil: 'Casado', ocupacion: 'Albañil', pueblo: 'Maya Q\'eqchi\'', idioma: 'Q\'eqchi\'/Español', direccion: 'Barrio San Marcos Cobán', empresa: 'CONSTRUCTORA DEL NORTE, S.A.', nit: '6621458-9', tipoEmpresa: 'Sociedad Anónima', sector: 'Formal', actividad: 'Construcción de edificios residenciales', delegacion: 'ALTA VERAPAZ', tipoDenuncia: 'INDIVIDUAL', origen: 'PRESENCIAL', proceso: 'PRESTACIONES', motivos: ['PAGO DE PRESTACIONES'], submotivos: ['NO PAGO DE SALARIO'], manifestacion: 'No se le pagaron 3 meses de salario ni prestaciones al finalizar la obra.', documentos: ['denuncia_mchub.pdf'] },
+            inspeccion: { acta: 'ACT-2026-03998', inspector: 'Elena Pop Xol', fecha: '15/04/2026', resultado: 'Con hallazgos' },
+            verificacion: { acta: 'VER-2026-03998', verificador: 'Miguel Ángel Tzul', fecha: '24/04/2026', plazo: '7 días', resultado: 'Incumplimiento verificado', observaciones: 'La empresa argumentó falta de liquidez pero no realizó pagos.' },
+            sancion: { resolucion: 'RI1-R-0401-00047-2025', fechaEmision: '30/04/2026', monto: 'Q 45,800.00', baseLegal: 'Art. 272 inciso e) Código de Trabajo', firmante: 'Inspector General de Trabajo' },
+            notificacionSancion: { exitosa: 'Sí', fecha: '05/05/2026', hora: '09:00', notificador: 'Notificador IGT-041', recibe: 'Óscar Rodríguez', cui: '5566 77889 1601', cargo: 'Gerente General', vencimiento3M: '05/08/2026' },
+            recursoRevocatoria: { numeroResolucionSG: 'RES-SG-2026-00201', fechaResolucion: '25/07/2026', sentido: 'Sin lugar', firmante: 'Secretaría General MINTRAB' },
+            notificacionRevocatoria: { fecha: '02/08/2026', hora: '10:20', notificador: 'Notificador SG-004', recibe: 'Óscar Rodríguez', cui: '5566 77889 1601', cargo: 'Gerente General' }
+          },
+          documentosContencioso: [
+            { id: 'd5-1', tipo: 'demanda', nombre: 'Demanda_ContenciosoAdmin_R-0401-00098-2025.pdf', fecha: '08/08/2026', tamano: '478 KB' }
+          ],
+          actuaciones: [
+            { id: 'a5-1', tipo: 'Certificación del expediente', fechaRecepcion: '15/08/2026', observacion: 'Certificación remitida al Tribunal.', archivo: 'Certificacion_R-0401-00098.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '15/08/2026', hora: '10:15' },
+            { id: 'a5-2', tipo: 'Resolución judicial de trámite', fechaRecepcion: '22/08/2026', observacion: 'Tribunal admite demanda a trámite.', archivo: 'Resolucion_Tramite_TCA_2026-0421.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '22/08/2026', hora: '14:30' },
+            { id: 'a5-3', tipo: 'Contestación de la demanda', fechaRecepcion: '05/09/2026', observacion: 'Contestación presentada oponiendo excepciones.', archivo: 'Contestacion_TCA_2026-0421.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '05/09/2026', hora: '16:00' },
+            { id: 'a5-4', tipo: 'Acta de audiencia', fechaRecepcion: '20/10/2026', observacion: 'Se celebró audiencia oral con presencia de ambas partes. Se rindió prueba documental.', archivo: 'Acta_Audiencia_TCA_2026-0421.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '20/10/2026', hora: '17:20' },
+            { id: 'a5-5', tipo: 'Sentencia judicial', fechaRecepcion: '05/12/2026', observacion: 'El Tribunal declaró SIN LUGAR la demanda. La resolución sancionatoria queda firme por Q 45,800.00. Corresponde iniciar procedimiento ejecutivo (Módulo 07) si el patrono no paga voluntariamente.', archivo: 'Sentencia_TCA_2026-0421.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '05/12/2026', hora: '11:45', sentidoFallo: 'Sin lugar', montoModificado: null }
+          ],
+          recepcionContencioso: { cui: '5566 77889 1601', recibe: 'Licda. Ana Ramírez (Ventanilla)', fecha: '08/08/2026', hora: '09:15', observaciones: 'Demanda ingresada por mandatario.' }
+        },
+        {
+          id: 6,
+          adjudicacion: 'R-0501-00042-2025',
+          resolucion: 'RI1-R-0501-00019-2025',
+          patrono: 'HOTELES ATITLÁN, S.A.',
+          tipoEntidad: 'Persona Jurídica',
+          cui: 'NIT 4423115-3',
+          monto: 'Q 28,900.00',
+          direccion: 'Calle Santander, Panajachel, Sololá',
+          departamento: 'Sololá',
+          municipio: 'Panajachel',
+          delegacion: 'SOLOLÁ',
+          estado: 'cerrado',
+          sentencia: { sentido: 'Con lugar parcialmente', montoModificado: 'Q 14,450.00', resumen: 'El Tribunal declaró con lugar parcialmente la demanda y modificó el monto de la sanción a la mitad.' },
+          fechaCierre: '10/05/2026',
+          motivoCierre: 'Sentencia ejecutoriada. Monto modificado registrado y trasladado a Unidad de Sanciones para actualización del expediente ejecutivo.',
+          fases: {
+            recepcion: { denunciante: 'Rosa María Sic Puac', cui: '2211 55663 0701', email: 'rsic@correo.gt', nacimiento: '18/09/1985', sexo: 'Femenino', estadoCivil: 'Casada', ocupacion: 'Camarera', pueblo: 'Maya Kaqchikel', idioma: 'Kaqchikel/Español', direccion: 'Aldea San Buenaventura Panajachel', empresa: 'HOTELES ATITLÁN, S.A.', nit: '4423115-3', tipoEmpresa: 'Sociedad Anónima', sector: 'Formal', actividad: 'Actividades de alojamiento', delegacion: 'SOLOLÁ', tipoDenuncia: 'INDIVIDUAL', origen: 'PRESENCIAL', proceso: 'PRESTACIONES', motivos: ['PAGO DE PRESTACIONES'], submotivos: ['NO PAGO DE AGUINALDO'], manifestacion: 'No se le pagó aguinaldo ni bono 14 al finalizar el contrato.', documentos: ['denuncia_rsic.pdf'] },
+            inspeccion: { acta: 'ACT-2025-03215', inspector: 'Julio Cabrera Bal', fecha: '10/11/2025', resultado: 'Con hallazgos' },
+            verificacion: { acta: 'VER-2025-03215', verificador: 'Blanca Ordoñez', fecha: '19/11/2025', plazo: '7 días', resultado: 'Incumplimiento verificado', observaciones: 'La empresa argumentó pago parcial no comprobado.' },
+            sancion: { resolucion: 'RI1-R-0501-00019-2025', fechaEmision: '25/11/2025', monto: 'Q 28,900.00', baseLegal: 'Art. 272 inciso e) Código de Trabajo', firmante: 'Inspector General de Trabajo' },
+            notificacionSancion: { exitosa: 'Sí', fecha: '30/11/2025', hora: '10:00', notificador: 'Notificador IGT-018', recibe: 'Verónica Salazar', cui: '7788 99001 0701', cargo: 'Administradora', vencimiento3M: '28/02/2026' },
+            recursoRevocatoria: { numeroResolucionSG: 'RES-SG-2025-00842', fechaResolucion: '15/01/2026', sentido: 'Sin lugar', firmante: 'Secretaría General MINTRAB' },
+            notificacionRevocatoria: { fecha: '22/01/2026', hora: '11:30', notificador: 'Notificador SG-009', recibe: 'Verónica Salazar', cui: '7788 99001 0701', cargo: 'Administradora' }
+          },
+          documentosContencioso: [
+            { id: 'd6-1', tipo: 'demanda', nombre: 'Demanda_ContenciosoAdmin_R-0501-00042-2025.pdf', fecha: '05/02/2026', tamano: '389 KB' }
+          ],
+          actuaciones: [
+            { id: 'a6-1', tipo: 'Certificación del expediente', fechaRecepcion: '10/02/2026', observacion: 'Certificación remitida.', archivo: 'Certificacion_R-0501-00042.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '10/02/2026', hora: '09:00' },
+            { id: 'a6-2', tipo: 'Resolución judicial de trámite', fechaRecepcion: '18/02/2026', observacion: 'Admitida a trámite.', archivo: 'Resolucion_Tramite_TCA_2026-0122.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '18/02/2026', hora: '15:00' },
+            { id: 'a6-3', tipo: 'Contestación de la demanda', fechaRecepcion: '05/03/2026', observacion: 'Contestación presentada.', archivo: 'Contestacion_TCA_2026-0122.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '05/03/2026', hora: '16:20' },
+            { id: 'a6-4', tipo: 'Acta de audiencia', fechaRecepcion: '15/04/2026', observacion: 'Audiencia celebrada.', archivo: 'Acta_Audiencia_TCA_2026-0122.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '15/04/2026', hora: '17:00' },
+            { id: 'a6-5', tipo: 'Sentencia judicial', fechaRecepcion: '02/05/2026', observacion: 'Sentencia con lugar parcialmente. Monto de sanción modificado a Q 14,450.00.', archivo: 'Sentencia_TCA_2026-0122.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '02/05/2026', hora: '10:30', sentidoFallo: 'Con lugar parcialmente', montoModificado: 'Q 14,450.00' },
+            { id: 'a6-6', tipo: 'Otra actuación', fechaRecepcion: '10/05/2026', observacion: 'Expediente cerrado. Traslado a Unidad de Sanciones para actualización del monto.', archivo: 'Constancia_Cierre_R-0501-00042.pdf', usuario: 'LIC. CARLOS MÉNDEZ (DELEGADO)', fechaRegistro: '10/05/2026', hora: '11:00' }
+          ],
+          recepcionContencioso: { cui: '2211 55663 0701', recibe: 'Licda. Ana Ramírez (Ventanilla)', fecha: '05/02/2026', hora: '10:00', observaciones: 'Demanda ingresada en plazo.' }
+        }
+      ];
+
+      return {
+        // Roles
+        roles: [
+          { id: 'ventanilla', nombre: 'Licda. Ana Ramírez', titulo: 'VENTANILLA IGT', initials: 'AR' },
+          { id: 'delegado', nombre: 'Lic. Carlos Méndez', titulo: 'DELEGADO DEPARTAMENTAL', initials: 'CM' }
+        ],
+        activeRole: 'ventanilla',
+        get currentUser() { return this.roles.find(r => r.id === this.activeRole); },
+
+        // Vistas
+        view: 'recepcion',
+        backView: 'recepcion',
+        bandejaTab: 'activos',
+        filtroConsulta: 'todos',
+        currentExp: null,
+        expedienteStep: 1,
+
+        // Búsqueda Ventanilla
+        busquedaTipo: 'adjudicacion',
+        busquedaValor: '',
+        expedienteBusqueda: null,
+        formRecepcion: { cui: '', observaciones: '', memorialFile: null, anexos: [] },
+
+        // Modales
+        isModalActuacionOpen: false,
+        actuacionForm: { tipo: 'Certificación del expediente', titulo: '', fechaRecepcion: '', observacion: '', archivo: null, sentidoFallo: 'Sin lugar', montoModificado: '' },
+        isModalSustituirOpen: false,
+        docSustituir: null,
+        sustituirMotivo: '',
+        sustituirArchivo: null,
+        isConfirmCierreOpen: false,
+        motivoCierre: '',
+
+        // Corrección de previo (Ventanilla)
+        isModalCorreccionOpen: false,
+        correccionExp: null,
+        correccionObservacion: '',
+        correccionArchivo: null,
+
+        // Alertas
+        alertas: [],
+        mostrarAlerta(tipo, titulo, mensaje) {
+          const id = Date.now() + Math.random();
+          this.alertas.push({ id, tipo, titulo, mensaje });
+          setTimeout(() => { this.alertas = this.alertas.filter(a => a.id !== id); }, 5000);
+        },
+
+        // Reloj
+        currentTime: '', currentDate: '',
+
+        // Datos
+        expedientes: seedExpedientes,
+
+        // Helpers computed
+        get expedientesEnviados() {
+          return this.expedientes.filter(e => e.estado !== 'por_recibir');
+        },
+        get expedientesBandejaDelegado() {
+          if (this.bandejaTab === 'activos') return this.expedientes.filter(e => e.estado === 'recibido' || e.estado === 'en_seguimiento');
+          if (this.bandejaTab === 'sentencia') return this.expedientes.filter(e => e.estado === 'con_sentencia');
+          if (this.bandejaTab === 'cerrados') return this.expedientes.filter(e => e.estado === 'cerrado');
+          return [];
+        },
+        get expedientesConsulta() {
+          if (this.filtroConsulta === 'todos') return this.expedientes.filter(e => e.estado !== 'por_recibir');
+          return this.expedientes.filter(e => e.estado === this.filtroConsulta);
+        },
+        countByEstado(estados) {
+          return this.expedientes.filter(e => estados.includes(e.estado)).length;
+        },
+
+        parseFechaDMY(str) {
+          if (!str) return null;
+          const [d, m, y] = str.split('/').map(Number);
+          return new Date(y, m - 1, d);
+        },
+        addHabilesDias(fecha, n) {
+          const d = new Date(fecha);
+          let c = 0;
+          while (c < n) { d.setDate(d.getDate() + 1); const dw = d.getDay(); if (dw !== 0 && dw !== 6) c++; }
+          return d;
+        },
+        fmtFechaDMY(dt) {
+          if (!dt) return '—';
+          return String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + dt.getFullYear();
+        },
+        vencimientoContencioso(exp) {
+          const f = this.parseFechaDMY(exp?.fases?.notificacionRevocatoria?.fecha);
+          if (!f) return null;
+          return this.addHabilesDias(f, 20);
+        },
+        diasHabilesRestantesContencioso(exp) {
+          const v = this.vencimientoContencioso(exp);
+          if (!v) return null;
+          const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+          let d = new Date(hoy), c = 0, signo = v > hoy ? 1 : -1;
+          while (d.toDateString() !== v.toDateString()) {
+            d.setDate(d.getDate() + signo);
+            const dw = d.getDay();
+            if (dw !== 0 && dw !== 6) c += signo;
+          }
+          return c;
+        },
+
+        // ===== Efectos de la sentencia: subsanación e intereses (Art. 417 CT) =====
+        diasRestantesSubsanacion(exp) {
+          const lim = this.parseFechaDMY(exp?.sentencia?.fechaLimiteSubsanacion);
+          if (!lim) return null;
+          const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+          return Math.round((lim - hoy) / 86400000);
+        },
+        montoNumerico(str) {
+          if (!str) return 0;
+          return parseFloat(String(str).replace(/[^0-9.]/g, '')) || 0;
+        },
+        // Tasa bancaria ponderada vigente publicada por el Banco de Guatemala (referencial — actualizar con la tasa real vigente)
+        TASA_BANCARIA_PONDERADA: 0.1085,
+        interesesAcumulados(exp) {
+          if (!exp?.sentencia || exp.sentencia.sentido !== 'Sin lugar') return 0;
+          const firme = this.parseFechaDMY(exp.fechaFirmezaJudicial);
+          if (!firme) return 0;
+          const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+          const dias = Math.max(0, Math.round((hoy - firme) / 86400000));
+          const capital = this.montoNumerico(exp.monto);
+          return capital * this.TASA_BANCARIA_PONDERADA / 365 * dias;
+        },
+        montoConIntereses(exp) {
+          return this.montoNumerico(exp.monto) + this.interesesAcumulados(exp);
+        },
+        fmtQ(n) { return 'Q ' + n.toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
+
+        estadoLabel(estado) {
+          return ({
+            'por_recibir': 'Por recibir en ventanilla',
+            'recibido': 'Recibido por delegado',
+            'en_seguimiento': 'En seguimiento',
+            'con_sentencia': 'Sentencia registrada',
+            'cerrado': 'Expediente cerrado'
+          })[estado] || estado;
+        },
+        estadoColor(estado) {
+          return ({
+            'por_recibir': 'bg-slate-100 text-slate-700 border-slate-200',
+            'recibido': 'bg-blue-50 text-blue-700 border-blue-200',
+            'en_seguimiento': 'bg-amber-50 text-amber-700 border-amber-200',
+            'con_sentencia': 'bg-violet-50 text-violet-700 border-violet-200',
+            'cerrado': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          })[estado] || 'bg-slate-100 text-slate-700 border-slate-200';
+        },
+        estadoIcon(estado) {
+          return ({
+            'por_recibir': 'fa-inbox',
+            'recibido': 'fa-folder-open',
+            'en_seguimiento': 'fa-hourglass-half',
+            'con_sentencia': 'fa-gavel',
+            'cerrado': 'fa-circle-check'
+          })[estado] || 'fa-circle';
+        },
+
+        // Métodos
+        buscarExpediente() {
+          const val = (this.busquedaValor || '').trim().toUpperCase();
+          if (!val) { this.mostrarAlerta('error', 'Búsqueda vacía', 'Ingrese un valor para buscar.'); return; }
+          const enc = this.expedientes.find(e => {
+            if (this.busquedaTipo === 'adjudicacion') return e.adjudicacion.toUpperCase() === val;
+            return (e.cui || '').toUpperCase().includes(val) || e.fases.recepcion.nit.toUpperCase().includes(val);
+          });
+          if (!enc) { this.expedienteBusqueda = null; this.mostrarAlerta('error', 'No encontrado', 'No se localizó ningún expediente con ese criterio.'); return; }
+          if (enc.estado !== 'por_recibir') { this.expedienteBusqueda = null; this.mostrarAlerta('alerta', 'Expediente no disponible', 'Este expediente ya fue ingresado a proceso contencioso administrativo.'); return; }
+          if (enc.fases.recursoRevocatoria.sentido !== 'Sin lugar') { this.expedienteBusqueda = null; this.mostrarAlerta('alerta', 'Vía administrativa no agotada', 'El recurso de revocatoria no fue declarado "Sin lugar". No procede la demanda contencioso-administrativa.'); return; }
+          this.expedienteBusqueda = enc;
+          this.mostrarAlerta('info', 'Expediente localizado', enc.patrono + ' — vía administrativa agotada.');
+        },
+        limpiarBusqueda() {
+          this.expedienteBusqueda = null; this.busquedaValor = '';
+          this.formRecepcion = { cui: '', observaciones: '', memorialFile: null, anexos: [] };
+        },
+        onMemorialChange(ev) { const f = ev.target.files[0]; if (f) this.formRecepcion.memorialFile = { nombre: f.name, tamano: Math.round(f.size / 1024) + ' KB' }; },
+        onAnexosChange(ev) { this.formRecepcion.anexos = Array.from(ev.target.files).map(f => ({ nombre: f.name, tamano: Math.round(f.size / 1024) + ' KB' })); },
+        ingresarYDerivar() {
+          if (!this.formRecepcion.memorialFile) { this.mostrarAlerta('error', 'Demanda requerida', 'Debe adjuntar la copia de la demanda contencioso-administrativa en PDF.'); return; }
+          const exp = this.expedienteBusqueda;
+          exp.estado = 'recibido';
+          exp.documentosContencioso = [
+            { id: Date.now() + '-d', tipo: 'demanda', nombre: 'Demanda_ContenciosoAdmin_' + exp.adjudicacion + '.pdf', fecha: HOY, tamano: this.formRecepcion.memorialFile.tamano }
+          ];
+          this.formRecepcion.anexos.forEach((a, i) => { exp.documentosContencioso.push({ id: Date.now() + '-a' + i, tipo: 'anexo', nombre: a.nombre, fecha: HOY, tamano: a.tamano }); });
+          exp.recepcionContencioso = { recibe: this.currentUser.nombre + ' (Ventanilla)', fecha: HOY, hora: HORA, observaciones: this.formRecepcion.observaciones || 'Sin observaciones.' };
+          this.mostrarAlerta('exito', 'Recurso ingresado y derivado', exp.patrono + ' — estado: En proceso contencioso administrativo.');
+          this.limpiarBusqueda();
+        },
+
+        abrirExpediente(exp, back) {
+          this.currentExp = exp;
+          this.backView = back || this.view;
+          this.view = 'expediente';
+          this.expedienteStep = 1;
+        },
+        setStep(n) { this.expedienteStep = n; document.getElementById('main-scroll')?.scrollTo({top:0, behavior:'smooth'}); },
+        volver() { this.view = this.backView; this.currentExp = null; },
+
+        abrirModalActuacion() {
+          this.actuacionForm = { tipo: 'Certificación del expediente', titulo: '', fechaRecepcion: '', observacion: '', archivo: null, sentidoFallo: 'Sin lugar', montoModificado: '' };
+          this.isModalActuacionOpen = true;
+        },
+        registrarActuacion() {
+          const f = this.actuacionForm;
+          if (!f.tipo || !f.fechaRecepcion || !f.observacion.trim()) { this.mostrarAlerta('error', 'Datos incompletos', 'Complete tipo, fecha de recepción y observación.'); return; }
+          const nueva = {
+            id: 'a-' + Date.now(),
+            tipo: f.tipo,
+            fechaRecepcion: f.fechaRecepcion,
+            observacion: f.observacion,
+            archivo: f.archivo ? f.archivo.name : 'Documento_' + Date.now() + '.pdf',
+            usuario: this.currentUser.nombre.toUpperCase() + ' (DELEGADO)',
+            fechaRegistro: HOY,
+            hora: HORA
+          };
+          if (f.tipo === 'Sentencia judicial') {
+            nueva.sentidoFallo = f.sentidoFallo;
+            nueva.montoModificado = f.sentidoFallo === 'Con lugar parcialmente' ? f.montoModificado : null;
+            this.currentExp.estado = 'con_sentencia';
+            const fSent = this.parseFechaDMY(f.fechaRecepcion.split('-').reverse().join('/')) || new Date();
+            const limSubsanacion = new Date(fSent); limSubsanacion.setDate(limSubsanacion.getDate() + 30);
+            this.currentExp.sentencia = {
+              sentido: f.sentidoFallo, montoModificado: nueva.montoModificado, resumen: f.observacion,
+              fechaSentencia: f.fechaRecepcion, fechaLimiteSubsanacion: this.fmtFechaDMY(limSubsanacion), verificado: false
+            };
+            nueva.fechaLimiteSubsanacion = this.fmtFechaDMY(limSubsanacion);
+          } else if (this.currentExp.estado === 'recibido') {
+            this.currentExp.estado = 'en_seguimiento';
+          }
+          this.currentExp.actuaciones.push(nueva);
+          this.isModalActuacionOpen = false;
+          this.mostrarAlerta('exito', 'Actuación registrada', f.tipo + ' — bitácora actualizada.');
+        },
+        onArchivoActuacion(ev) { const fi = ev.target.files[0]; if (fi) this.actuacionForm.archivo = fi; },
+
+        abrirModalSustituir(doc) { this.docSustituir = doc; this.sustituirMotivo = ''; this.sustituirArchivo = null; this.isModalSustituirOpen = true; },
+        onArchivoSustituir(ev) { const fi = ev.target.files[0]; if (fi) this.sustituirArchivo = fi; },
+        confirmarSustitucion() {
+          if (!this.sustituirMotivo.trim() || !this.sustituirArchivo) { this.mostrarAlerta('error', 'Datos incompletos', 'Adjunte el nuevo documento e indique el motivo.'); return; }
+          const idx = this.currentExp.documentosContencioso.findIndex(d => d.id === this.docSustituir.id);
+          if (idx > -1) {
+            this.currentExp.documentosContencioso[idx] = { ...this.docSustituir, nombre: this.sustituirArchivo.name, fecha: HOY, tamano: Math.round(this.sustituirArchivo.size / 1024) + ' KB' };
+          }
+          this.currentExp.actuaciones.push({
+            id: 'a-' + Date.now(), tipo: 'Otra actuación', fechaRecepcion: HOY,
+            observacion: 'Documento "' + this.docSustituir.nombre + '" sustituido por "' + this.sustituirArchivo.name + '". Motivo: ' + this.sustituirMotivo,
+            archivo: this.sustituirArchivo.name, usuario: this.currentUser.nombre.toUpperCase() + ' (DELEGADO)', fechaRegistro: HOY, hora: HORA
+          });
+          this.isModalSustituirOpen = false;
+          this.mostrarAlerta('exito', 'Documento sustituido', 'Se registró la sustitución en la bitácora.');
+        },
+
+        reenviarAVentanilla(exp) {
+          this.correccionExp = exp;
+          this.correccionObservacion = '';
+          this.correccionArchivo = null;
+          this.isModalCorreccionOpen = true;
+        },
+        onArchivoCorreccion(ev) { const fi = ev.target.files[0]; if (fi) this.correccionArchivo = fi; },
+        confirmarCorreccion() {
+          if (!this.correccionObservacion.trim()) { this.mostrarAlerta('error', 'Observación requerida', 'Contraloría exige registrar el motivo de la corrección documental.'); return; }
+          if (!this.correccionArchivo) { this.mostrarAlerta('error', 'Documento requerido', 'Adjunte el documento corregido en PDF.'); return; }
+          const exp = this.correccionExp;
+          const nuevoNombre = this.correccionArchivo.name;
+          const tamano = Math.round(this.correccionArchivo.size / 1024) + ' KB';
+          // Reemplaza el documento de tipo 'demanda' (documento principal del previo)
+          const idx = exp.documentosContencioso.findIndex(d => d.tipo === 'demanda');
+          const nombreAnterior = idx > -1 ? exp.documentosContencioso[idx].nombre : '(documento previo)';
+          if (idx > -1) {
+            exp.documentosContencioso[idx] = { ...exp.documentosContencioso[idx], nombre: nuevoNombre, fecha: HOY, tamano };
+          } else {
+            exp.documentosContencioso.push({ id: Date.now() + '-d', tipo: 'demanda', nombre: nuevoNombre, fecha: HOY, tamano });
+          }
+          exp.actuaciones.push({
+            id: 'a-' + Date.now(),
+            tipo: 'Otra actuación',
+            fechaRecepcion: HOY,
+            observacion: 'CORRECCIÓN DE PREVIO (Ventanilla). Documento "' + nombreAnterior + '" sustituido por "' + nuevoNombre + '". Motivo: ' + this.correccionObservacion,
+            archivo: nuevoNombre,
+            usuario: this.currentUser.nombre.toUpperCase() + ' (VENTANILLA)',
+            fechaRegistro: HOY, hora: HORA
+          });
+          exp.estado = 'recibido';
+          exp.motivoDevolucion = null;
+          this.isModalCorreccionOpen = false;
+          this.correccionExp = null;
+          this.mostrarAlerta('exito', 'Corrección enviada al delegado', 'Se registró la sustitución con observación en la bitácora inalterable.');
+        },
+
+        abrirModalCierre() { this.motivoCierre = ''; this.isConfirmCierreOpen = true; },
+        confirmarCierre() {
+          if (!this.motivoCierre.trim()) { this.mostrarAlerta('error', 'Motivo requerido', 'Debe indicar el motivo del cierre.'); return; }
+          this.currentExp.estado = 'cerrado';
+          this.currentExp.fechaFirmezaJudicial = HOY;
+          this.currentExp.fechaCierre = HOY;
+          this.currentExp.motivoCierre = this.motivoCierre;
+          this.currentExp.actuaciones.push({
+            id: 'a-' + Date.now(), tipo: 'Otra actuación', fechaRecepcion: HOY,
+            observacion: 'Expediente cerrado. ' + this.motivoCierre,
+            archivo: 'Constancia_Cierre_' + this.currentExp.adjudicacion + '.pdf',
+            usuario: this.currentUser.nombre.toUpperCase() + ' (DELEGADO)', fechaRegistro: HOY, hora: HORA
+          });
+          this.isConfirmCierreOpen = false;
+          this.mostrarAlerta('exito', 'Expediente cerrado', 'El expediente quedó cerrado con efecto administrativo aplicado.');
+        },
+
+        descargarDocumento(doc) {
+          const contenido = 'MINISTERIO DE TRABAJO Y PREVISIÓN SOCIAL\nINSPECCIÓN GENERAL DE TRABAJO\nMÓDULO 08 — JUICIO CONTENCIOSO ADMINISTRATIVO\n\nDocumento simulado: ' + (doc.nombre || doc.archivo || 'documento.pdf') + '\nExpediente: ' + (this.currentExp ? this.currentExp.adjudicacion : '') + '\nFecha: ' + HOY;
+          const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = (doc.nombre || doc.archivo || 'documento.pdf');
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          this.mostrarAlerta('info', 'Descarga iniciada', 'Descargando ' + (doc.nombre || doc.archivo) + '…');
+        },
+
+        cambiarRol(rolId) {
+          this.activeRole = rolId;
+          this.view = rolId === 'ventanilla' ? 'recepcion' : 'bandeja';
+          this.currentExp = null;
+          this.bandejaTab = 'activos';
+        },
+
+        actuacionIcon(tipo) {
+          return ({
+            'Certificación del expediente': { icon: 'fa-file-shield', color: 'bg-blue-500' },
+            'Resolución judicial de trámite': { icon: 'fa-scale-balanced', color: 'bg-indigo-500' },
+            'Contestación de la demanda': { icon: 'fa-file-signature', color: 'bg-cyan-500' },
+            'Acta de audiencia': { icon: 'fa-users', color: 'bg-amber-500' },
+            'Sentencia judicial': { icon: 'fa-gavel', color: 'bg-violet-600' },
+            'Verificación de cumplimiento (IGT)': { icon: 'fa-magnifying-glass-chart', color: 'bg-teal-600' },
+            'Otra actuación': { icon: 'fa-clipboard-list', color: 'bg-slate-500' }
+          })[tipo] || { icon: 'fa-clipboard-list', color: 'bg-slate-500' };
+        },
+
+        init() {
+          const upd = () => {
+            const d = new Date();
+            this.currentTime = d.toLocaleTimeString('es-GT', { hour: '2-digit', minute: '2-digit' });
+            this.currentDate = d.toLocaleDateString('es-GT', { day: '2-digit', month: 'short', year: 'numeric' });
+          };
+          upd(); setInterval(upd, 30000);
+        }
+      };
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden">
+<div x-data="sistemaIGT()" x-cloak class="h-screen w-full overflow-hidden flex bg-[#F4F7F9] text-slate-700" style="font-family: 'Poppins', sans-serif;">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 flex-shrink-0 flex flex-col text-white" style="background:#0F172A;">
+    <div class="px-5 py-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center">
+          <i class="fa-solid fa-scale-balanced text-[#0F172A] text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-[13px] font-semibold">Ministerio de Trabajo</div>
+          <div class="text-[12px] text-white/60">y Previsión Social</div>
+        </div>
+      </div>
+    </div>
+    <div class="px-5 pb-4">
+      <div class="text-[10px] uppercase tracking-wider text-white/50">Módulo 08</div>
+      <div class="text-[14px] font-semibold text-white leading-tight">Juicio Contencioso Administrativo</div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto pt-2 px-3 space-y-1">
+      <div class="px-3 pt-1 pb-2 text-[10px] uppercase tracking-[0.15em] text-white/40">Fases del proceso</div>
+      <!-- Ventanilla -->
+      <template x-if="activeRole === 'ventanilla'">
+        <div class="space-y-1">
+          <button @click="view='recepcion'; currentExp=null" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition"
+                  :style="view==='recepcion' ? 'background:#2563EB' : ''"
+                  :class="view==='recepcion' ? 'text-white font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-desktop w-4 text-center"></i>
+            <span>Recepción de demanda</span>
+          </button>
+          <button @click="view='enviados'; currentExp=null" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition"
+                  :style="view==='enviados' ? 'background:#2563EB' : ''"
+                  :class="view==='enviados' ? 'text-white font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-paper-plane w-4 text-center"></i>
+            <span class="flex-1 text-left">Enviados al delegado</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500" x-text="expedientesEnviados.length"></span>
+          </button>
+        </div>
+      </template>
+
+      <!-- Delegado -->
+      <template x-if="activeRole === 'delegado'">
+        <div class="space-y-1">
+          <button @click="view='bandeja'; currentExp=null" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition"
+                  :style="view==='bandeja' ? 'background:#2563EB' : ''"
+                  :class="view==='bandeja' ? 'text-white font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-inbox w-4 text-center"></i>
+            <span class="flex-1 text-left">Bandeja de gestión</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500" x-text="countByEstado(['recibido','en_seguimiento','con_sentencia'])"></span>
+          </button>
+          <button @click="view='consulta'; currentExp=null" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition"
+                  :style="view==='consulta' ? 'background:#2563EB' : ''"
+                  :class="view==='consulta' ? 'text-white font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-folder-open w-4 text-center"></i>
+            <span>Consulta de expedientes</span>
+          </button>
+        </div>
+      </template>
+    </nav>
+
+    <div class="border-t border-white/10 px-4 py-4 text-[11px] text-white/50">
+      <button class="w-full flex items-center gap-2 hover:text-white transition">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Cerrar sesión</span>
+      </button>
+      <div class="mt-3 text-white/30">IGT · v0.8.0 · Prototipo</div>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <!-- HEADER -->
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-shrink-0 gap-4">
+      <div class="min-w-0 flex-shrink">
+        <div class="text-[15px] font-semibold text-slate-900 truncate" x-text="activeRole==='delegado' ? 'Delegado Departamental' : 'Ventanilla IGT'"></div>
+        <div class="text-[12px] text-slate-500 truncate" x-text="activeRole==='delegado' ? 'Seguimiento del proceso contencioso administrativo' : 'Recepción de demanda contencioso-administrativa'"></div>
+      </div>
+      <div class="flex items-center gap-4 flex-shrink-0">
+        <div class="flex items-center gap-2 border-r border-slate-200 pr-4">
+          <label class="hidden 2xl:inline text-[11px] text-slate-500 uppercase tracking-wider">Simular Rol</label>
+          <select class="text-[12px] border border-slate-200 rounded-md px-2 py-1 bg-white text-slate-700 focus:outline-none focus:border-mintrab-primary" @change="cambiarRol($event.target.value)" x-model="activeRole">
+            <option value="ventanilla">Ventanilla IGT</option>
+            <option value="delegado">Delegado Departamental</option>
+          </select>
+        </div>
+
+        <button class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 relative">
+          <i class="fa-regular fa-bell"></i>
+          <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500"></span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px] font-bold">IGT</div>
+          <div class="leading-tight hidden lg:block">
+            <div class="text-[13px] font-semibold text-slate-900" x-text="activeRole==='delegado' ? 'Delegado Departamental' : 'Ventanilla IGT'"></div>
+            <div class="text-[11px] text-slate-500" x-text="currentUser.nombre"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto p-6">
+
+      <!-- ================= VENTANILLA · RECEPCIÓN ================= -->
+      <template x-if="view==='recepcion' && activeRole==='ventanilla'">
+        <div class="max-w-6xl mx-auto space-y-6 animate-fadeIn">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Fase 1 · Ventanilla</div>
+            <h1 class="text-[22px] font-semibold text-mintrab-dark">Recepción de demanda contencioso-administrativa</h1>
+            <p class="text-[13px] text-slate-500 mt-1">Busque el expediente por Adjudicación o CUI/NIT. El sistema valida el agotamiento de la vía administrativa.</p>
+          </div>
+
+          <!-- Búsqueda -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center gap-3">
+              <select class="text-[13px] border border-slate-200 rounded-lg px-3 py-2.5 bg-white focus:outline-none focus:border-mintrab-primary" x-model="busquedaTipo">
+                <option value="adjudicacion">Código de Adjudicación</option>
+                <option value="cui">CUI / NIT</option>
+              </select>
+              <input type="text" x-model="busquedaValor" @keydown.enter="buscarExpediente()"
+                     :placeholder="busquedaTipo==='adjudicacion' ? 'Ej. R-0101-00189-2025' : 'Ej. 8459123-K'"
+                     class="flex-1 text-[13px] border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-mintrab-primary">
+              <button @click="buscarExpediente()" class="px-5 py-2.5 text-[13px] font-medium text-white rounded-lg transition" style="background:#16233B" onmouseover="this.style.background='#0f1826'" onmouseout="this.style.background='#16233B'">
+                <i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar
+              </button>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+              <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+                <i class="fa-solid fa-shield-check"></i> Plazo legal vigente
+              </span>
+              <span>Prueba con: <button class="underline hover:text-mintrab-primary" @click="busquedaValor='R-0101-00189-2025'; busquedaTipo='adjudicacion'; buscarExpediente()">R-0101-00189-2025</button></span>
+            </div>
+          </div>
+
+          <!-- Resultado y form -->
+          <template x-if="expedienteBusqueda">
+            <div class="grid grid-cols-12 gap-6">
+              <!-- Info heredada (30%) -->
+              <div class="col-span-12 lg:col-span-4 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                  <div class="flex items-center gap-2 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-1 w-fit">
+                    <i class="fa-solid fa-check"></i> Vía administrativa agotada
+                  </div>
+                  <div class="mt-3">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-500">Sancionado</div>
+                    <div class="text-[15px] font-semibold text-mintrab-dark" x-text="expedienteBusqueda.patrono"></div>
+                    <div class="text-[12px] text-slate-500" x-text="expedienteBusqueda.cui"></div>
+                  </div>
+                  <div class="mt-4 grid grid-cols-2 gap-3 text-[11px]">
+                    <div><div class="text-slate-500">Adjudicación</div><div class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.adjudicacion"></div></div>
+                    <div><div class="text-slate-500">Resolución</div><div class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.resolucion"></div></div>
+                    <div><div class="text-slate-500">Monto de la sanción</div><div class="font-semibold text-mintrab-dark text-[15px]" x-text="expedienteBusqueda.monto"></div></div>
+                    <div><div class="text-slate-500">Delegación</div><div class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.delegacion"></div></div>
+                  </div>
+                </div>
+
+                <!-- Bloque adicional 1: Recurso de revocatoria -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2"><i class="fa-solid fa-scroll text-slate-400"></i>Recurso de revocatoria previo</div>
+                  <div class="space-y-1.5 text-[12px]">
+                    <div class="flex justify-between"><span class="text-slate-500">Resolución SG</span><span class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.fases.recursoRevocatoria.numeroResolucionSG"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Fecha</span><span class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.fases.recursoRevocatoria.fechaResolucion"></span></div>
+                    <div class="flex justify-between items-center"><span class="text-slate-500">Sentido</span>
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200" x-text="expedienteBusqueda.fases.recursoRevocatoria.sentido.toUpperCase()"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bloque adicional 2: Notificación de la revocatoria + plazo de 20 días hábiles -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2"><i class="fa-solid fa-envelope-open-text text-slate-400"></i>Notificación de la revocatoria</div>
+                  <div class="space-y-1.5 text-[12px]">
+                    <div class="flex justify-between"><span class="text-slate-500">Fecha</span><span class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.fases.notificacionRevocatoria.fecha"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Hora</span><span class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.fases.notificacionRevocatoria.hora"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Recibe</span><span class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.fases.notificacionRevocatoria.recibe"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Cargo</span><span class="font-medium text-mintrab-dark" x-text="expedienteBusqueda.fases.notificacionRevocatoria.cargo"></span></div>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-slate-100">
+                    <div class="flex justify-between items-center text-[12px]">
+                      <span class="text-slate-500">Plazo de 20 días hábiles (Art. 415)</span>
+                      <span class="font-medium text-mintrab-dark" x-text="fmtFechaDMY(vencimientoContencioso(expedienteBusqueda))"></span>
+                    </div>
+                    <div class="mt-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5"
+                         :class="0 > diasHabilesRestantesContencioso(expedienteBusqueda) ? 'bg-red-50 text-red-700 border border-red-200' : 3 >= diasHabilesRestantesContencioso(expedienteBusqueda) ? 'bg-orange-50 text-orange-700 border border-orange-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'">
+                      <i class="fa-solid" :class="0 > diasHabilesRestantesContencioso(expedienteBusqueda) ? 'fa-triangle-exclamation' : 'fa-hourglass-half'"></i>
+                      <span x-text="0 > diasHabilesRestantesContencioso(expedienteBusqueda) ? 'Plazo vencido hace ' + Math.abs(diasHabilesRestantesContencioso(expedienteBusqueda)) + ' día(s) hábil(es)' : diasHabilesRestantesContencioso(expedienteBusqueda) === 0 ? 'Vence hoy' : 'Quedan ' + diasHabilesRestantesContencioso(expedienteBusqueda) + ' día(s) hábil(es)'"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Documentos disponibles -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-500 mb-3">Documentos disponibles</div>
+                  <div class="space-y-2">
+                    <template x-for="doc in [
+                      {n:'Adjudicación.pdf', t:'Recepción'},
+                      {n:'Resolución sancionatoria.pdf', t:'Sanción'},
+                      {n:'Cédula de notificación (sanción).pdf', t:'Notificación IGT'},
+                      {n:'Resolución del recurso de revocatoria.pdf', t:'Secretaría General'},
+                      {n:'Cédula de notificación (revocatoria).pdf', t:'Notificación SG'}
+                    ]" :key="doc.n">
+                      <div class="flex items-center gap-2 text-[12px] px-3 py-2 border border-slate-200 rounded-lg hover:bg-slate-50">
+                        <i class="fa-solid fa-file-pdf text-red-500"></i>
+                        <div class="flex-1 min-w-0">
+                          <div class="truncate font-medium text-mintrab-dark" x-text="doc.n"></div>
+                          <div class="text-[10px] text-slate-500" x-text="doc.t"></div>
+                        </div>
+                        <button class="text-mintrab-primary hover:text-blue-800 text-[11px] font-medium" @click="descargarDocumento({nombre:doc.n})"><i class="fa-solid fa-download"></i></button>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form (70%) -->
+              <div class="col-span-12 lg:col-span-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                  <div class="flex items-start justify-between mb-5">
+                    <div>
+                      <h2 class="text-[16px] font-semibold text-mintrab-dark">Registro de recepción</h2>
+                      <p class="text-[12px] text-slate-500 mt-0.5">Adjunte la copia de la demanda contencioso-administrativa y la documentación complementaria.</p>
+                    </div>
+                    <button @click="limpiarBusqueda()" class="text-[12px] text-slate-500 hover:text-slate-700"><i class="fa-solid fa-xmark mr-1"></i>Limpiar</button>
+                  </div>
+
+                  <!-- Uploads -->
+                  <div class="mt-5 grid grid-cols-2 gap-4">
+                    <div>
+                      <label class="text-[11px] uppercase tracking-wider text-slate-500">Copia de la demanda (PDF) <span class="text-red-500">*</span></label>
+                      <label class="dropzone mt-1 flex flex-col items-center justify-center py-6 rounded-lg cursor-pointer">
+                        <input type="file" accept="application/pdf" class="hidden" @change="onMemorialChange($event)">
+                        <template x-if="!formRecepcion.memorialFile">
+                          <div class="text-center">
+                            <i class="fa-solid fa-file-arrow-up text-slate-400 text-2xl mb-2"></i>
+                            <div class="text-[12px] font-medium text-slate-600">Arrastrar o hacer clic</div>
+                            <div class="text-[10px] text-slate-400 mt-1">PDF — hasta 15 MB</div>
+                          </div>
+                        </template>
+                        <template x-if="formRecepcion.memorialFile">
+                          <div class="text-center">
+                            <i class="fa-solid fa-file-pdf text-red-500 text-2xl mb-2"></i>
+                            <div class="text-[12px] font-medium text-mintrab-dark" x-text="formRecepcion.memorialFile.nombre"></div>
+                            <div class="text-[10px] text-slate-400 mt-1" x-text="formRecepcion.memorialFile.tamano"></div>
+                          </div>
+                        </template>
+                      </label>
+                    </div>
+                    <div>
+                      <label class="text-[11px] uppercase tracking-wider text-slate-500">Documentación adicional (opcional)</label>
+                      <label class="dropzone mt-1 flex flex-col items-center justify-center py-6 rounded-lg cursor-pointer">
+                        <input type="file" multiple class="hidden" @change="onAnexosChange($event)">
+                        <template x-if="formRecepcion.anexos.length === 0">
+                          <div class="text-center">
+                            <i class="fa-solid fa-folder-plus text-slate-400 text-2xl mb-2"></i>
+                            <div class="text-[12px] font-medium text-slate-600">Múltiples archivos</div>
+                            <div class="text-[10px] text-slate-400 mt-1">Anexos complementarios</div>
+                          </div>
+                        </template>
+                        <template x-if="formRecepcion.anexos.length > 0">
+                          <div class="text-center">
+                            <i class="fa-solid fa-folder-open text-mintrab-primary text-2xl mb-2"></i>
+                            <div class="text-[12px] font-medium text-mintrab-dark"><span x-text="formRecepcion.anexos.length"></span> archivo(s)</div>
+                          </div>
+                        </template>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="mt-4">
+                    <label class="text-[11px] uppercase tracking-wider text-slate-500">Observaciones</label>
+                    <textarea x-model="formRecepcion.observaciones" rows="2" class="w-full mt-1 text-[13px] border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-mintrab-primary" placeholder="Anotaciones sobre el ingreso…"></textarea>
+                  </div>
+
+                  <div class="mt-6 flex justify-end gap-3">
+                    <button @click="limpiarBusqueda()" class="px-4 py-2.5 text-[13px] text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+                    <button @click="ingresarYDerivar()" class="px-5 py-2.5 text-[13px] font-medium text-white rounded-lg transition" style="background:#16233B" onmouseover="this.style.background='#0f1826'" onmouseout="this.style.background='#16233B'">
+                      <i class="fa-solid fa-paper-plane mr-2"></i>Ingresar recurso y derivar al delegado
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Estado vacío -->
+          <template x-if="!expedienteBusqueda">
+            <div class="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center">
+              <i class="fa-solid fa-magnifying-glass text-slate-300 text-4xl mb-3"></i>
+              <div class="text-[14px] text-slate-600 font-medium">Busque un expediente</div>
+              <div class="text-[12px] text-slate-400 mt-1">Los datos generales, notificación y trazabilidad completa aparecerán al localizar el expediente.</div>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <!-- ================= VENTANILLA · ENVIADOS AL DELEGADO ================= -->
+      <template x-if="view==='enviados' && activeRole==='ventanilla'">
+        <div class="max-w-6xl mx-auto space-y-5 animate-fadeIn">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Ventanilla</div>
+            <h1 class="text-[22px] font-semibold text-mintrab-dark">Enviados al delegado</h1>
+            <p class="text-[13px] text-slate-500 mt-1">Expedientes ya derivados al Delegado Departamental — consulte su avance y trazabilidad.</p>
+          </div>
+
+          <template x-if="expedientesEnviados.length === 0">
+            <div class="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center">
+              <i class="fa-solid fa-paper-plane text-slate-300 text-4xl mb-3"></i>
+              <div class="text-[14px] text-slate-600 font-medium">Aún no hay expedientes enviados</div>
+            </div>
+          </template>
+
+          <div class="space-y-3">
+            <template x-for="exp in expedientesEnviados" :key="exp.id">
+              <button @click="abrirExpediente(exp,'enviados')" class="w-full text-left bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-slate-300 transition">
+                <div class="flex items-center gap-4">
+                  <div class="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0"
+                       :class="{
+                         'bg-blue-100 text-blue-600': exp.estado==='recibido',
+                         'bg-amber-100 text-amber-600': exp.estado==='en_seguimiento',
+                         'bg-violet-100 text-violet-600': exp.estado==='con_sentencia',
+                         'bg-emerald-100 text-emerald-600': exp.estado==='cerrado'
+                       }">
+                    <i class="fa-solid" :class="estadoIcon(exp.estado)"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="text-[14px] font-semibold text-mintrab-dark" x-text="exp.patrono"></div>
+                        <div class="text-[11px] text-slate-500 mt-0.5"><span x-text="exp.adjudicacion"></span> · <span x-text="exp.resolucion"></span></div>
+                      </div>
+                      <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border whitespace-nowrap" :class="estadoColor(exp.estado)" x-text="estadoLabel(exp.estado)"></span>
+                    </div>
+                    <div class="mt-2 flex items-center gap-4 text-[11px] text-slate-500">
+                      <span><i class="fa-solid fa-coins mr-1"></i><span x-text="exp.monto"></span></span>
+                      <span><i class="fa-solid fa-location-dot mr-1"></i><span x-text="exp.delegacion"></span></span>
+                      <span><i class="fa-solid fa-clipboard-list mr-1"></i><span x-text="exp.actuaciones.length"></span> actuación(es)</span>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-slate-300"></i>
+                </div>
+              </button>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- ================= BANDEJA ================= -->
+      <template x-if="view==='bandeja'">
+        <div class="max-w-6xl mx-auto animate-fadeIn">
+          <!-- DELEGADO: bandeja con tabs -->
+          <template x-if="activeRole==='delegado'">
+            <div class="space-y-5">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500">Delegado departamental</div>
+                <h1 class="text-[22px] font-semibold text-mintrab-dark">Bandeja de gestión</h1>
+                <p class="text-[13px] text-slate-500 mt-1">Expedientes con proceso contencioso administrativo bajo su responsabilidad.</p>
+              </div>
+
+              <!-- Tabs -->
+              <div class="flex items-center gap-2 flex-wrap">
+                <template x-for="t in [
+                  {id:'activos', lbl:'Activos', ico:'fa-folder-open', n: countByEstado(['recibido','en_seguimiento'])},
+                  {id:'sentencia', lbl:'Con sentencia', ico:'fa-gavel', n: countByEstado(['con_sentencia'])},
+                  {id:'cerrados', lbl:'Cerrados', ico:'fa-circle-check', n: countByEstado(['cerrado'])}
+                ]" :key="t.id">
+                  <button @click="bandejaTab=t.id" class="flex items-center gap-2 px-4 py-2 rounded-lg text-[12px] font-medium transition border"
+                          :class="bandejaTab===t.id ? 'text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+                          :style="bandejaTab===t.id ? 'background:#16233B' : ''">
+                    <i class="fa-solid" :class="t.ico"></i>
+                    <span x-text="t.lbl"></span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded" :class="bandejaTab===t.id ? 'bg-white/20' : 'bg-slate-100'" x-text="t.n"></span>
+                  </button>
+                </template>
+              </div>
+
+              <template x-if="expedientesBandejaDelegado.length === 0">
+                <div class="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center">
+                  <i class="fa-solid fa-inbox text-slate-300 text-4xl mb-3"></i>
+                  <div class="text-[14px] text-slate-600 font-medium">Sin expedientes en esta bandeja</div>
+                </div>
+              </template>
+
+              <div class="space-y-3">
+                <template x-for="exp in expedientesBandejaDelegado" :key="exp.id">
+                  <button @click="abrirExpediente(exp,'bandeja')" class="w-full text-left bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-slate-300 transition">
+                    <div class="flex items-center gap-4">
+                      <div class="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0"
+                           :class="{
+                             'bg-blue-100 text-blue-600': exp.estado==='recibido',
+                             'bg-amber-100 text-amber-600': exp.estado==='en_seguimiento',
+                             'bg-violet-100 text-violet-600': exp.estado==='con_sentencia',
+                             'bg-emerald-100 text-emerald-600': exp.estado==='cerrado'
+                           }">
+                        <i class="fa-solid" :class="estadoIcon(exp.estado)"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <div class="text-[14px] font-semibold text-mintrab-dark" x-text="exp.patrono"></div>
+                            <div class="text-[11px] text-slate-500 mt-0.5"><span x-text="exp.adjudicacion"></span> · <span x-text="exp.resolucion"></span></div>
+                          </div>
+                          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border whitespace-nowrap" :class="estadoColor(exp.estado)" x-text="estadoLabel(exp.estado)"></span>
+                        </div>
+                        <div class="mt-2 flex items-center gap-4 text-[11px] text-slate-500">
+                          <span><i class="fa-solid fa-coins mr-1"></i><span x-text="exp.monto"></span></span>
+                          <span><i class="fa-solid fa-location-dot mr-1"></i><span x-text="exp.delegacion"></span></span>
+                          <span><i class="fa-solid fa-clipboard-list mr-1"></i><span x-text="exp.actuaciones.length"></span> actuación(es)</span>
+                        </div>
+                      </div>
+                      <i class="fa-solid fa-chevron-right text-slate-300"></i>
+                    </div>
+                  </button>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <!-- ================= CONSULTA ================= -->
+      <template x-if="view==='consulta'">
+        <div class="max-w-6xl mx-auto space-y-5 animate-fadeIn">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Trazabilidad</div>
+            <h1 class="text-[22px] font-semibold text-mintrab-dark">Consulta de expedientes</h1>
+            <p class="text-[13px] text-slate-500 mt-1">Todos los expedientes con proceso contencioso administrativo.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <div class="p-4 flex items-center gap-2 border-b border-slate-200 flex-wrap">
+              <span class="text-[11px] uppercase tracking-wider text-slate-500 mr-2">Filtro:</span>
+              <template x-for="f in [
+                {id:'todos', lbl:'Todos'},
+                {id:'recibido', lbl:'Recibidos'},
+                {id:'en_seguimiento', lbl:'En seguimiento'},
+                {id:'con_sentencia', lbl:'Con sentencia'},
+                {id:'cerrado', lbl:'Cerrados'},
+              ]" :key="f.id">
+                <button @click="filtroConsulta=f.id" class="text-[11px] px-3 py-1.5 rounded-md border transition"
+                        :class="filtroConsulta===f.id ? 'text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+                        :style="filtroConsulta===f.id ? 'background:#16233B' : ''"
+                        x-text="f.lbl"></button>
+              </template>
+            </div>
+            <table class="w-full text-[12px]">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider">
+                <tr>
+                  <th class="text-left px-5 py-3">Adjudicación</th>
+                  <th class="text-left px-5 py-3">Sancionado</th>
+                  <th class="text-left px-5 py-3">Monto</th>
+                  <th class="text-left px-5 py-3">Delegación</th>
+                  <th class="text-left px-5 py-3">Actuaciones</th>
+                  <th class="text-left px-5 py-3">Estado</th>
+                  <th class="text-right px-5 py-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <template x-for="exp in expedientesConsulta" :key="exp.id">
+                  <tr class="hover:bg-slate-50 cursor-pointer" @click="abrirExpediente(exp,'consulta')">
+                    <td class="px-5 py-3 font-medium text-mintrab-dark" x-text="exp.adjudicacion"></td>
+                    <td class="px-5 py-3" x-text="exp.patrono"></td>
+                    <td class="px-5 py-3 font-medium" x-text="exp.monto"></td>
+                    <td class="px-5 py-3" x-text="exp.delegacion"></td>
+                    <td class="px-5 py-3 text-center" x-text="exp.actuaciones.length"></td>
+                    <td class="px-5 py-3">
+                      <span class="text-[10px] font-semibold px-2 py-1 rounded-full border" :class="estadoColor(exp.estado)" x-text="estadoLabel(exp.estado)"></span>
+                    </td>
+                    <td class="px-5 py-3 text-right"><i class="fa-solid fa-chevron-right text-slate-300"></i></td>
+                  </tr>
+                </template>
+                <template x-if="expedientesConsulta.length === 0">
+                  <tr><td colspan="7" class="px-5 py-10 text-center text-slate-400"><i class="fa-solid fa-inbox mr-2"></i>Sin resultados</td></tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </template>
+
+      <!-- ================= EXPEDIENTE ================= -->
+      <template x-if="view==='expediente' && currentExp">
+        <div class="max-w-6xl mx-auto space-y-5 animate-fadeIn">
+          <!-- Header -->
+          <button @click="volver()" class="text-[13px] text-slate-600 hover:text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>Regresar a bandeja
+          </button>
+
+          <!-- Cabecera del expediente -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="min-w-0">
+                <div class="text-[11px] uppercase tracking-[0.15em] text-slate-500">Juicio Contencioso Administrativo</div>
+                <div class="text-[22px] font-bold text-slate-900 mt-1" x-text="currentExp.patrono"></div>
+                <div class="text-[13px] text-slate-500 mt-1">Resolución <span x-text="currentExp.resolucion"></span> · Adjudicación <span x-text="currentExp.adjudicacion"></span></div>
+              </div>
+              <div class="flex items-center gap-3 flex-shrink-0">
+                <span class="text-[10px] font-semibold px-3 py-1.5 rounded-full border-2 uppercase tracking-wider"
+                      :class="{
+                        'border-blue-500 text-blue-600': currentExp.estado==='recibido' || currentExp.estado==='en_seguimiento',
+                        'border-violet-500 text-violet-600': currentExp.estado==='con_sentencia',
+                        'border-emerald-500 text-emerald-600': currentExp.estado==='cerrado',
+                        'border-slate-400 text-slate-500': currentExp.estado==='por_recibir'
+                      }"
+                      x-text="estadoLabel(currentExp.estado)"></span>
+                <div class="text-[12px] text-slate-500 flex items-center gap-1.5">
+                  <i class="fa-regular fa-calendar"></i>
+                  <span x-text="currentExp.fases.notificacionSancion.fecha"></span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-5 gap-4 text-[11px]">
+              <div><div class="text-slate-500 uppercase tracking-wider">Monto</div><div class="font-semibold text-slate-900 mt-0.5" x-text="currentExp.monto"></div></div>
+              <div><div class="text-slate-500 uppercase tracking-wider">Delegación</div><div class="font-medium text-slate-900 mt-0.5" x-text="currentExp.delegacion"></div></div>
+              <div><div class="text-slate-500 uppercase tracking-wider">Departamento</div><div class="font-medium text-slate-900 mt-0.5" x-text="currentExp.departamento"></div></div>
+              <div><div class="text-slate-500 uppercase tracking-wider">Municipio</div><div class="font-medium text-slate-900 mt-0.5" x-text="currentExp.municipio"></div></div>
+              <div><div class="text-slate-500 uppercase tracking-wider">Tipo de entidad</div><div class="font-medium text-slate-900 mt-0.5" x-text="currentExp.tipoEntidad"></div></div>
+            </div>
+            <template x-if="currentExp.sentencia && currentExp.sentencia.montoModificado">
+              <div class="mt-3 text-[11px] text-violet-600"><i class="fa-solid fa-gavel mr-1"></i>Monto modificado por sentencia: <span class="font-semibold" x-text="currentExp.sentencia.montoModificado"></span></div>
+            </template>
+          </div>
+
+          <!-- Sentencia banner -->
+          <template x-if="currentExp.sentencia">
+            <div class="bg-violet-50 border border-violet-200 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-gavel"></i></div>
+              <div class="flex-1">
+                <div class="text-[11px] uppercase tracking-wider text-violet-600 font-semibold">Sentencia registrada</div>
+                <div class="text-[14px] font-semibold text-mintrab-dark mt-0.5">Sentido: <span class="uppercase text-violet-700" x-text="currentExp.sentencia.sentido"></span></div>
+                <template x-if="currentExp.sentencia.montoModificado">
+                  <div class="text-[12px] text-slate-600 mt-1">Monto modificado: <span class="font-semibold text-mintrab-dark" x-text="currentExp.sentencia.montoModificado"></span></div>
+                </template>
+                <div class="text-[12px] text-slate-600 mt-1" x-text="currentExp.sentencia.resumen"></div>
+                <template x-if="currentExp.sentencia.sentido === 'Sin lugar'">
+                  <div class="mt-3 pt-3 border-t border-violet-200 grid grid-cols-2 gap-4">
+                    <div>
+                      <div class="text-[10px] uppercase tracking-wider text-violet-600 font-semibold">Plazo de subsanación (30 días)</div>
+                      <div class="text-[12px] font-medium text-mintrab-dark mt-0.5">Vence <span x-text="currentExp.sentencia.fechaLimiteSubsanacion"></span>
+                        <span class="ml-1" :class="0 > diasRestantesSubsanacion(currentExp) ? 'text-red-600' : 'text-slate-500'" x-text="0 > diasRestantesSubsanacion(currentExp) ? '(vencido)' : '(' + diasRestantesSubsanacion(currentExp) + ' día(s))'"></span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase tracking-wider text-violet-600 font-semibold">Multa + intereses (si ya causa firmeza)</div>
+                      <div class="text-[12px] font-semibold text-mintrab-dark mt-0.5" x-text="currentExp.fechaFirmezaJudicial ? fmtQ(montoConIntereses(currentExp)) : 'Pendiente de firmeza'"></div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <template x-if="currentExp.estado==='con_sentencia' && activeRole==='delegado'">
+                <button @click="abrirModalCierre()" class="px-4 py-2 text-[12px] font-medium text-white rounded-lg" style="background:#16233B"><i class="fa-solid fa-lock mr-1.5"></i>Cerrar expediente</button>
+              </template>
+            </div>
+          </template>
+
+          <!-- Cierre -->
+          <template x-if="currentExp.estado==='cerrado'">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+              <div>
+                <div class="text-[12px] font-semibold text-emerald-800">Expediente cerrado el <span x-text="currentExp.fechaCierre"></span></div>
+                <div class="text-[12px] text-emerald-700 mt-0.5" x-text="currentExp.motivoCierre"></div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Stepper (solo delegado) -->
+          <template x-if="activeRole==='delegado'">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-8 py-6">
+              <div class="flex items-center gap-4">
+                <button @click="setStep(1)" class="flex items-center gap-4 flex-shrink-0">
+                  <div class="w-11 h-11 rounded-full flex items-center justify-center text-[15px] font-semibold transition"
+                       :class="expedienteStep===1 ? 'bg-slate-900 text-white' : (expedienteStep>1 ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400')">
+                    <template x-if="expedienteStep>1"><i class="fa-solid fa-check"></i></template>
+                    <template x-if="1 >= expedienteStep"><span>1</span></template>
+                  </div>
+                  <div class="text-left">
+                    <div class="text-[14px] font-semibold" :class="expedienteStep===1 ? 'text-slate-900' : 'text-slate-500'">Información del expediente</div>
+                    <div class="text-[12px] text-slate-500">Datos generales, denunciante, denunciado, procesos</div>
+                  </div>
+                </button>
+                <div class="flex-1 h-px bg-slate-200"></div>
+                <button @click="setStep(2)" class="flex items-center gap-4 flex-shrink-0">
+                  <div class="w-11 h-11 rounded-full flex items-center justify-center text-[15px] font-semibold transition"
+                       :class="expedienteStep===2 ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-400'">
+                    <span>2</span>
+                  </div>
+                  <div class="text-left">
+                    <div class="text-[14px] font-semibold" :class="expedienteStep===2 ? 'text-slate-900' : 'text-slate-500'">Agregar actuaciones</div>
+                    <div class="text-[12px] text-slate-500">Histórico documental del proceso judicial</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </template>
+
+          <!-- ====== PASO 1 ====== -->
+          <div x-show="activeRole!=='delegado' || expedienteStep===1" class="space-y-5">
+          <!-- Grid: Datos generales -->
+          <!-- Datos generales del expediente -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-5">
+              <h4 class="text-[13px] font-semibold text-slate-900">Datos generales del expediente</h4>
+              <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider" :class="estadoColor(currentExp.estado)" x-text="estadoLabel(currentExp.estado)"></span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div>
+                <div class="text-[11px] text-slate-500 uppercase tracking-wider mb-3">Generales</div>
+                <div class="space-y-3 text-[12.5px]">
+                  <div><div class="text-[11px] text-slate-500">Adjudicación</div><div class="font-semibold text-slate-900" x-text="currentExp.adjudicacion"></div></div>
+                  <div><div class="text-[11px] text-slate-500">Resolución</div><div class="font-semibold text-slate-900" x-text="currentExp.resolucion"></div></div>
+                  <div><div class="text-[11px] text-slate-500">Delegación</div><div class="font-semibold text-slate-900" x-text="currentExp.delegacion"></div></div>
+                  <div><div class="text-[11px] text-slate-500">Tipo de proceso</div><div class="font-semibold text-slate-900">Juicio Contencioso Administrativo</div></div>
+                  <div><div class="text-[11px] text-slate-500">Origen del expediente</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.origen"></div></div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500 uppercase tracking-wider mb-3">Motivos</div>
+                <div class="space-y-4 text-[12.5px]">
+                  <div>
+                    <div class="text-[11px] text-slate-500 mb-1">Motivo</div>
+                    <span class="inline-block px-2.5 py-1 rounded bg-orange-100 text-orange-700 text-[11px] font-bold" x-text="currentExp.fases.recepcion.motivos.join(', ')"></span>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-slate-500 mb-1">Submotivo</div>
+                    <span class="inline-block px-2.5 py-1 rounded bg-blue-50 text-blue-700 text-[11px] font-bold" x-text="currentExp.fases.recepcion.submotivos.join(', ')"></span>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-slate-500 mb-1">Tipo de denuncia</div>
+                    <span class="inline-block px-2.5 py-1 rounded bg-blue-50 text-blue-700 text-[11px] font-bold" x-text="currentExp.fases.recepcion.tipoDenuncia"></span>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-slate-500 mb-1">Sector</div>
+                    <span class="inline-block px-2.5 py-1 rounded bg-mintrab-dark text-white text-[11px] font-bold" x-text="currentExp.fases.recepcion.sector"></span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500 uppercase tracking-wider mb-3">Contenido</div>
+                <div class="text-[11px] text-slate-500 mb-1.5">Manifestación</div>
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-3 text-[12.5px] text-slate-800 leading-relaxed" x-text="currentExp.fases.recepcion.manifestacion"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Persona denunciante -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <h4 class="text-[13px] font-semibold text-slate-900 mb-4">Persona denunciante</h4>
+            <div class="text-[11px] text-slate-500 uppercase tracking-wider mb-1">Nombre completo</div>
+            <div class="text-[15px] font-semibold text-slate-900 mb-5" x-text="currentExp.fases.recepcion.denunciante"></div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 text-[12.5px]">
+              <div><div class="text-[11px] text-slate-500">CUI</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.cui"></div></div>
+              <div><div class="text-[11px] text-slate-500">Email</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.email"></div></div>
+              <div><div class="text-[11px] text-slate-500">Nacimiento</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.nacimiento"></div></div>
+              <div><div class="text-[11px] text-slate-500">Sexo</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.sexo"></div></div>
+              <div><div class="text-[11px] text-slate-500">Estado civil</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.estadoCivil"></div></div>
+              <div><div class="text-[11px] text-slate-500">Ocupación</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.ocupacion"></div></div>
+              <div><div class="text-[11px] text-slate-500">Pueblo</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.pueblo"></div></div>
+              <div><div class="text-[11px] text-slate-500">Idioma</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.idioma"></div></div>
+              <div class="col-span-2 md:col-span-3"><div class="text-[11px] text-slate-500">Dirección</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.direccion"></div></div>
+            </div>
+          </div>
+
+          <!-- Denunciado -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <h4 class="text-[13px] font-semibold text-slate-900 mb-4">Denunciado / Sancionado</h4>
+            <div class="text-[11px] text-slate-500 uppercase tracking-wider mb-1">Nombre comercial</div>
+            <div class="text-[15px] font-semibold text-slate-900 mb-1" x-text="currentExp.patrono"></div>
+            <div class="text-[12px] text-slate-500 mb-5">Razón social: <span x-text="currentExp.fases.recepcion.empresa"></span></div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 text-[12.5px]">
+              <div><div class="text-[11px] text-slate-500 mb-1">Tipo empresa</div><span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold" x-text="currentExp.fases.recepcion.tipoEmpresa"></span></div>
+              <div><div class="text-[11px] text-slate-500 mb-1">Sector</div><span class="inline-block px-2.5 py-0.5 rounded bg-mintrab-dark text-white text-[11px] font-bold" x-text="currentExp.fases.recepcion.sector"></span></div>
+              <div><div class="text-[11px] text-slate-500">NIT</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recepcion.nit"></div></div>
+              <div class="col-span-2 md:col-span-3"><div class="text-[11px] text-slate-500 mb-1">Actividad</div><span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold" x-text="currentExp.fases.recepcion.actividad"></span></div>
+              <div class="col-span-2 md:col-span-3"><div class="text-[11px] text-slate-500">Dirección</div><div class="font-semibold text-slate-900" x-text="currentExp.direccion"></div></div>
+              <div><div class="text-[11px] text-slate-500">Ubicación</div><div class="font-semibold text-slate-900" x-text="currentExp.municipio + ', ' + currentExp.departamento"></div></div>
+            </div>
+          </div>
+
+          <!-- Documentos originales -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <h4 class="text-[13px] font-semibold text-slate-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-folder text-slate-400"></i>Documentos originales del expediente</h4>
+            <div class="space-y-2">
+              <template x-for="doc in currentExp.fases.recepcion.documentos" :key="doc">
+                <div class="flex items-center gap-2 text-[12px] px-3 py-2 border border-slate-200 rounded-lg">
+                  <i class="fa-solid fa-file-pdf text-red-500"></i>
+                  <span class="flex-1 truncate" x-text="doc"></span>
+                  <button class="text-mintrab-primary hover:text-blue-800 text-[11px]" @click="descargarDocumento({nombre:doc})"><i class="fa-solid fa-download"></i></button>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Trío: inspección · verificación · sanción -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-clipboard-check"></i></div>
+                <h4 class="text-[13px] font-semibold text-slate-900">Datos de inspección</h4>
+              </div>
+              <div class="space-y-3 text-[12.5px]">
+                <div><div class="text-[11px] text-slate-500">Acta</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.inspeccion.acta"></div></div>
+                <div><div class="text-[11px] text-slate-500">Inspector</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.inspeccion.inspector"></div></div>
+                <div><div class="text-[11px] text-slate-500">Fecha</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.inspeccion.fecha"></div></div>
+                <div><div class="text-[11px] text-slate-500">Resultado</div><div><span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold" x-text="currentExp.fases.inspeccion.resultado"></span></div></div>
+              </div>
+              <button @click="descargarDocumento({nombre:'Acta_'+currentExp.fases.inspeccion.acta+'.pdf'})" class="w-full mt-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-medium transition"><i class="fa-solid fa-file-pdf text-red-600"></i>Acta de inspección</button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h4 class="text-[13px] font-semibold text-slate-900">Datos de verificación</h4>
+              </div>
+              <div class="space-y-3 text-[12.5px]">
+                <div><div class="text-[11px] text-slate-500">Acta</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.verificacion.acta"></div></div>
+                <div><div class="text-[11px] text-slate-500">Verificador</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.verificacion.verificador"></div></div>
+                <div><div class="text-[11px] text-slate-500">Fecha</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.verificacion.fecha"></div></div>
+                <div><div class="text-[11px] text-slate-500">Plazo otorgado</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.verificacion.plazo"></div></div>
+                <div><div class="text-[11px] text-slate-500">Resultado</div><div><span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold" x-text="currentExp.fases.verificacion.resultado"></span></div></div>
+                <div><div class="text-[11px] text-slate-500">Observaciones</div><div class="text-slate-700 leading-relaxed" x-text="currentExp.fases.verificacion.observaciones"></div></div>
+              </div>
+              <button @click="descargarDocumento({nombre:'Acta_'+currentExp.fases.verificacion.acta+'.pdf'})" class="w-full mt-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-medium transition"><i class="fa-solid fa-file-pdf text-red-600"></i>Acta de verificación</button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center"><i class="fa-solid fa-gavel"></i></div>
+                <h4 class="text-[13px] font-semibold text-slate-900">Datos de sanción</h4>
+              </div>
+              <div class="space-y-3 text-[12.5px]">
+                <div><div class="text-[11px] text-slate-500">Resolución</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.sancion.resolucion"></div></div>
+                <div><div class="text-[11px] text-slate-500">Fecha</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.sancion.fechaEmision"></div></div>
+                <div><div class="text-[11px] text-slate-500">Multa</div><div class="font-black text-red-600 text-base" x-text="currentExp.fases.sancion.monto"></div></div>
+                <div><div class="text-[11px] text-slate-500">Base legal</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.sancion.baseLegal"></div></div>
+                <div><div class="text-[11px] text-slate-500">Firmante</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.sancion.firmante"></div></div>
+              </div>
+              <button @click="descargarDocumento({nombre:'Resolucion_'+currentExp.fases.sancion.resolucion+'.pdf'})" class="w-full mt-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-medium transition"><i class="fa-solid fa-file-pdf text-red-600"></i>Resolución de sanción</button>
+            </div>
+          </div>
+
+          <!-- Datos de la notificación (sanción) + Recurso de revocatoria -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center"><i class="fa-solid fa-envelope-open-text"></i></div>
+                <h4 class="text-[13px] font-semibold text-slate-900">Datos de la notificación (sanción)</h4>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                <span class="text-[13px] font-bold text-green-600">Notificación Exitosa</span>
+              </div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-3 text-[12.5px]">
+                <div><div class="text-[11px] text-slate-500">Fecha</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionSancion.fecha"></div></div>
+                <div><div class="text-[11px] text-slate-500">Hora</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionSancion.hora"></div></div>
+                <div><div class="text-[11px] text-slate-500">Recibe</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionSancion.recibe"></div></div>
+                <div><div class="text-[11px] text-slate-500">Cargo</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionSancion.cargo"></div></div>
+                <div class="col-span-2"><div class="text-[11px] text-slate-500">Vence plazo de 3 meses (Art. 417)</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionSancion.vencimiento3M"></div></div>
+              </div>
+              <button class="w-full mt-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-medium transition"><i class="fa-solid fa-file-pdf text-red-600"></i>Notificación de sanción</button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center"><i class="fa-solid fa-scroll"></i></div>
+                <h4 class="text-[13px] font-semibold text-slate-900">Recurso de revocatoria</h4>
+              </div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-3 text-[12.5px]">
+                <div class="col-span-2"><div class="text-[11px] text-slate-500">Resolución SG</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recursoRevocatoria.numeroResolucionSG"></div></div>
+                <div><div class="text-[11px] text-slate-500">Fecha</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recursoRevocatoria.fechaResolucion"></div></div>
+                <div><div class="text-[11px] text-slate-500 mb-1">Sentido</div><span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold uppercase" x-text="currentExp.fases.recursoRevocatoria.sentido"></span></div>
+                <div class="col-span-2"><div class="text-[11px] text-slate-500">Firmante</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.recursoRevocatoria.firmante"></div></div>
+              </div>
+              <button @click="descargarDocumento({nombre:'Resolucion_Recurso_'+currentExp.fases.recursoRevocatoria.numeroResolucionSG+'.pdf'})" class="w-full mt-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-medium transition"><i class="fa-solid fa-file-pdf text-red-600"></i>Resolución del recurso</button>
+            </div>
+          </div>
+
+          <!-- Notificación de la revocatoria -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+              <h4 class="text-[13px] font-semibold text-slate-900">Notificación de la revocatoria</h4>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-3 text-[12.5px]">
+              <div><div class="text-[11px] text-slate-500">Fecha</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionRevocatoria.fecha"></div></div>
+              <div><div class="text-[11px] text-slate-500">Hora</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionRevocatoria.hora"></div></div>
+              <div><div class="text-[11px] text-slate-500">Recibe</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionRevocatoria.recibe"></div></div>
+              <div><div class="text-[11px] text-slate-500">Cargo</div><div class="font-semibold text-slate-900" x-text="currentExp.fases.notificacionRevocatoria.cargo"></div></div>
+            </div>
+            <button @click="descargarDocumento({nombre:'Notificacion_Recurso_'+currentExp.adjudicacion+'.pdf'})" class="w-full mt-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-medium transition"><i class="fa-solid fa-file-pdf text-red-600"></i>Cédula de notificación</button>
+          </div>
+
+          <!-- Recepción del contencioso + Documentos ingresados -->
+          <template x-if="currentExp.recepcionContencioso">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-folder-plus text-mintrab-primary"></i>
+                  <div class="text-[13px] font-semibold text-mintrab-dark">Ingreso del recurso contencioso administrativo</div>
+                </div>
+
+              </div>
+              <div class="grid grid-cols-4 gap-4 text-[11px] mb-4">
+                <div><div class="text-slate-500">Recibe</div><div class="font-medium text-mintrab-dark" x-text="currentExp.recepcionContencioso.recibe"></div></div>
+                <div><div class="text-slate-500">Fecha / hora</div><div class="font-medium text-mintrab-dark"><span x-text="currentExp.recepcionContencioso.fecha"></span> · <span x-text="currentExp.recepcionContencioso.hora"></span></div></div>
+                <div><div class="text-slate-500">Observaciones</div><div class="font-medium text-mintrab-dark" x-text="currentExp.recepcionContencioso.observaciones"></div></div>
+              </div>
+              <div class="border-t border-slate-100 pt-3">
+                <div class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">Documentos ingresados por ventanilla</div>
+                <div class="space-y-2">
+                  <template x-for="doc in currentExp.documentosContencioso" :key="doc.id">
+                    <div class="flex items-center gap-2 text-[12px] px-3 py-2 border border-slate-200 rounded-lg">
+                      <i class="fa-solid fa-file-pdf text-red-500"></i>
+                      <div class="flex-1 min-w-0">
+                        <div class="font-medium text-mintrab-dark truncate" x-text="doc.nombre"></div>
+                        <div class="text-[10px] text-slate-500"><span class="uppercase" x-text="doc.tipo"></span> · <span x-text="doc.fecha"></span> · <span x-text="doc.tamano"></span></div>
+                      </div>
+                      <button @click="descargarDocumento(doc)" class="text-mintrab-primary text-[11px]"><i class="fa-solid fa-download"></i></button>
+                      <template x-if="activeRole==='delegado' && currentExp.estado!=='cerrado'">
+                        <button @click="abrirModalSustituir(doc)" class="text-slate-500 hover:text-mintrab-dark text-[11px]" title="Sustituir"><i class="fa-solid fa-rotate"></i></button>
+                      </template>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Cierre de PASO 1 -->
+          <template x-if="activeRole==='delegado'">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-[12px] text-slate-500">
+                <i class="fa-solid fa-circle-info text-slate-400 mr-1"></i>
+                Verifique la información completa del expediente antes de continuar.
+              </div>
+              <div class="flex items-center gap-2">
+
+                <button @click="setStep(2)" class="text-[12px] px-5 py-2 rounded-lg text-white font-medium" style="background:#16233B">
+                  Continuar al paso 2: Agregar actuaciones <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+              </div>
+            </div>
+          </template>
+          </div><!-- /paso 1 -->
+
+          <!-- ====== PASO 2 ====== -->
+          <div x-show="activeRole!=='delegado' || expedienteStep===2" class="space-y-5">
+          <!-- BITÁCORA -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h4 class="text-[13px] font-semibold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-timeline text-mintrab-primary"></i>Línea de tiempo del expediente</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Registro inalterable de actuaciones del proceso judicial · <span x-text="currentExp.actuaciones.length"></span> registro(s)</p>
+              </div>
+              <template x-if="activeRole==='delegado' && currentExp.estado!=='cerrado'">
+                <button @click="abrirModalActuacion()" class="px-4 py-2 text-[12px] font-medium text-white rounded-lg" style="background:#16233B"><i class="fa-solid fa-plus mr-1.5"></i>Agregar actuación</button>
+              </template>
+            </div>
+
+            <template x-if="currentExp.actuaciones.length === 0">
+              <div class="border-2 border-dashed border-slate-200 rounded-xl py-8 text-center">
+                <i class="fa-solid fa-clock-rotate-left text-slate-300 text-3xl mb-2"></i>
+                <div class="text-[13px] text-slate-500 font-medium">Sin actuaciones registradas</div>
+                <div class="text-[11px] text-slate-400 mt-1">Registre la primera actuación del proceso judicial cuando la reciba.</div>
+              </div>
+            </template>
+
+            <template x-for="(a, i) in currentExp.actuaciones" :key="a.id">
+              <div class="relative flex gap-4 pb-6">
+                <div class="relative flex flex-col items-center flex-shrink-0">
+                  <div class="w-11 h-11 rounded-full flex items-center justify-center text-white" :class="actuacionIcon(a.tipo).color">
+                    <i class="fa-solid" :class="actuacionIcon(a.tipo).icon"></i>
+                  </div>
+                  <template x-if="(currentExp.actuaciones.length - 1) > i">
+                    <div class="w-0.5 flex-1 mt-1 bg-green-300"></div>
+                  </template>
+                </div>
+                <div class="flex-1 pb-2 border-b border-slate-100 min-w-0">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div class="text-[14px] font-semibold text-slate-900" x-text="a.tipo"></div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                      <span class="text-[11px] font-semibold text-slate-700" x-text="a.fechaRegistro + ' · ' + a.hora"></span>
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">Cumplido</span>
+                    </div>
+                  </div>
+                  <div class="text-[11px] text-slate-500 mt-1">Recibido: <span x-text="a.fechaRecepcion"></span></div>
+                  <div class="text-[12px] text-slate-600 mt-1.5 leading-relaxed" x-text="a.observacion"></div>
+                  <template x-if="a.sentidoFallo">
+                    <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 border border-violet-200 uppercase">Sentido: <span x-text="a.sentidoFallo"></span></span>
+                      <template x-if="a.montoModificado">
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-200">Monto modificado: <span x-text="a.montoModificado"></span></span>
+                      </template>
+                    </div>
+                  </template>
+                  <div class="mt-2 flex items-center gap-3 flex-wrap">
+                    <template x-if="a.archivo">
+                      <button @click="descargarDocumento({nombre:a.archivo})" class="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 border border-slate-200 rounded-md hover:bg-slate-50 text-mintrab-dark">
+                        <i class="fa-solid fa-file-pdf text-red-500"></i>
+                        <span x-text="a.archivo"></span>
+                      </button>
+                    </template>
+                      <span class="text-[10px] text-slate-500"><i class="fa-solid fa-user mr-1"></i><span x-text="a.usuario"></span></span>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+          <template x-if="activeRole==='delegado'">
+            <div class="flex justify-start">
+              <button @click="setStep(1)" class="text-[12px] px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i>Volver al paso 1
+              </button>
+            </div>
+          </template>
+          </div><!-- /paso 2 -->
+
+        </div>
+      </template>
+
+    </main>
+  </div>
+
+  <!-- ================= MODALES ================= -->
+
+  <!-- Modal Agregar actuación -->
+  <div x-show="isModalActuacionOpen" style="display: none;" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900 bg-opacity-70 backdrop-blur-sm" x-transition>
+    <div class="bg-white rounded-xl shadow-2xl w-[90vw] max-w-3xl overflow-hidden flex flex-col border border-slate-200">
+      <div class="bg-mintrab-dark px-6 py-5 flex justify-between items-center text-white flex-shrink-0 border-b border-mintrab-dark">
+        <div class="flex items-center">
+          <div class="h-10 w-10 rounded-lg bg-white/20 flex items-center justify-center mr-4">
+            <i class="fa-solid fa-file-import text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Registrar Actuación Judicial</h3>
+            <p class="text-xs text-white/70 mt-0.5">Documento recibido del Juzgado de lo Contencioso Administrativo</p>
+          </div>
+        </div>
+        <button @click="isModalActuacionOpen = false" class="text-white/70 hover:text-white bg-white/10 hover:bg-white/20 h-8 w-8 rounded-lg flex items-center justify-center transition text-lg">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+
+      <div class="p-6 flex-1 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+              <i class="fa-solid fa-calendar-days text-mintrab-primary mr-2"></i>Fecha de Recepción <span class="text-red-500">*</span>
+            </label>
+            <input type="date" x-model="actuacionForm.fechaRecepcion" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-mintrab-primary focus:border-transparent transition bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+              <i class="fa-solid fa-list text-mintrab-primary mr-2"></i>Tipo de Actuación <span class="text-red-500">*</span>
+            </label>
+            <select x-model="actuacionForm.tipo" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-mintrab-primary focus:border-transparent transition bg-slate-50">
+              <option>Certificación del expediente</option>
+              <option>Resolución judicial de trámite</option>
+              <option>Contestación de la demanda</option>
+              <option>Acta de audiencia</option>
+              <option>Sentencia judicial</option>
+              <option>Verificación de cumplimiento (IGT)</option>
+              <option>Otra actuación</option>
+            </select>
+          </div>
+        </div>
+
+        <div x-show="actuacionForm.tipo === 'Sentencia judicial'" x-transition class="bg-violet-50 border border-violet-200 rounded-lg p-4 space-y-4">
+          <label class="block text-sm font-bold text-violet-900">
+            <i class="fa-solid fa-gavel text-violet-600 mr-2"></i>Datos de la sentencia <span class="text-red-500">*</span>
+          </label>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1.5">Sentido del fallo</label>
+              <select x-model="actuacionForm.sentidoFallo" class="w-full border border-violet-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition bg-white">
+                <option>Con lugar</option>
+                <option>Sin lugar</option>
+                <option>Con lugar parcialmente</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-slate-600 mb-1.5">Monto modificado</label>
+              <input type="text" x-model="actuacionForm.montoModificado" :disabled="actuacionForm.sentidoFallo!=='Con lugar parcialmente'" placeholder="Q 0.00" class="w-full border border-violet-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition bg-white" :class="actuacionForm.sentidoFallo!=='Con lugar parcialmente' ? 'bg-slate-100 text-slate-400' : ''">
+            </div>
+          </div>
+          <p class="text-[11px] text-violet-700 flex items-start gap-1.5"><i class="fa-solid fa-circle-info mt-0.5"></i>
+            <span>Al registrar la sentencia, el expediente pasa a estado "Sentencia registrada" y el delegado podrá cerrarlo manualmente aplicando el efecto administrativo.</span>
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+            <i class="fa-solid fa-file-pdf text-red-600 mr-2"></i>Documento Adjunto (PDF) <span class="text-red-500">*</span>
+          </label>
+          <div class="border-2 border-dashed border-slate-300 rounded-lg p-5 text-center hover:border-mintrab-primary hover:bg-blue-50 transition cursor-pointer group">
+            <input type="file" accept=".pdf" @change="onArchivoActuacion($event)" class="hidden" id="fileInputActuacionM08">
+            <label for="fileInputActuacionM08" class="cursor-pointer block">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-400 mb-2 group-hover:text-mintrab-primary transition"></i>
+              <p class="font-medium text-slate-700 group-hover:text-mintrab-dark">Arrastra o haz clic para seleccionar</p>
+              <p class="text-xs text-slate-500 mt-1" x-text="actuacionForm.archivo ? '✓ ' + actuacionForm.archivo.name : 'Solo PDF, máx 20MB'"></p>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+            <i class="fa-solid fa-note-sticky text-mintrab-primary mr-2"></i>Observación / resumen <span class="text-red-500">*</span>
+          </label>
+          <textarea x-model="actuacionForm.observacion" rows="4" placeholder="Resuma el contenido del documento, decisión del juzgado y la acción que corresponde a continuación..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-mintrab-primary focus:border-transparent transition bg-slate-50" style="resize: none;"></textarea>
+        </div>
+
+        <div class="bg-mintrab-dark/5 border border-mintrab-dark/20 rounded-lg p-4 text-[11px] text-mintrab-dark">
+          <p class="flex items-start">
+            <i class="fa-solid fa-info-circle text-mintrab-primary mr-2 mt-0.5 flex-shrink-0"></i>
+            <span><strong>Sistema registrará automáticamente:</strong> Fecha/hora exacta, usuario, tipo de actuación y todos los campos asociados en la bitácora inalterable.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-6 py-4 flex justify-between items-center border-t border-slate-200 flex-shrink-0">
+        <div class="text-xs text-slate-600 flex items-center">
+          <i class="fa-solid fa-shield-check text-green-600 mr-2"></i>
+          <span>Registro inalterable con firma de auditoría</span>
+        </div>
+        <div class="flex space-x-3">
+          <button @click="isModalActuacionOpen = false" class="px-5 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm">
+            <i class="fa-solid fa-xmark mr-1.5"></i>Cancelar
+          </button>
+          <button @click="registrarActuacion()" class="px-6 py-2.5 text-sm bg-mintrab-dark text-white rounded-lg hover:bg-[#0f1826] active:bg-[#0a1119] transition font-bold shadow-md flex items-center">
+            <i class="fa-solid fa-save mr-2"></i> Registrar Actuación
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cierre -->
+  <div x-show="isConfirmCierreOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center animate-fadeIn" style="background:rgba(15,23,42,0.55)">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden" @click.outside="isConfirmCierreOpen=false">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-lock"></i></div>
+        <div>
+          <div class="text-[15px] font-semibold text-mintrab-dark">Cerrar expediente</div>
+          <div class="text-[11px] text-slate-500">Se aplicará el efecto administrativo de la sentencia</div>
+        </div>
+      </div>
+      <div class="p-6 space-y-3">
+        <template x-if="currentExp && currentExp.sentencia">
+          <div class="p-3 bg-violet-50 border border-violet-200 rounded-lg text-[12px]">
+            <div class="text-[10px] uppercase tracking-wider text-violet-700 font-semibold">Sentencia</div>
+            <div class="mt-1 text-mintrab-dark"><span class="font-semibold uppercase" x-text="currentExp.sentencia.sentido"></span></div>
+            <template x-if="currentExp.sentencia.montoModificado">
+              <div class="mt-0.5 text-slate-600">Monto modificado: <span class="font-semibold" x-text="currentExp.sentencia.montoModificado"></span></div>
+            </template>
+            <template x-if="currentExp.sentencia.sentido === 'Sin lugar'">
+              <div class="mt-2 pt-2 border-t border-violet-200">
+                <div class="text-slate-600">Al cerrar, la fecha de hoy quedará como <strong class="text-mintrab-dark">firmeza judicial</strong> — desde ahi corren los tres (3) meses de la IGT para ejecutar (Art. 417).</div>
+                <div class="mt-1 text-slate-600">Multa + intereses acumulados a la fecha: <span class="font-semibold text-mintrab-dark" x-text="fmtQ(montoNumerico(currentExp.monto))"></span> <span class="text-[10px] text-slate-400">(intereses se calculan desde la firmeza sobre la tasa bancaria ponderada vigente publicada por el Banco de Guatemala)</span></div>
+              </div>
+            </template>
+          </div>
+        </template>
+        <label class="text-[11px] uppercase tracking-wider text-slate-500">Motivo del cierre y efecto administrativo <span class="text-red-500">*</span></label>
+        <textarea x-model="motivoCierre" rows="4" placeholder="Ej. Sentencia ejecutoriada. Se aplica el monto modificado y se traslada a Unidad de Sanciones…" class="w-full text-[13px] border border-slate-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-mintrab-primary"></textarea>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-100 flex justify-end gap-3 bg-slate-50">
+        <button @click="isConfirmCierreOpen=false" class="px-4 py-2 text-[13px] text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+        <button @click="confirmarCierre()" class="px-5 py-2 text-[13px] font-medium text-white rounded-lg" style="background:#16233B"><i class="fa-solid fa-lock mr-1.5"></i>Cerrar expediente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTAS FLOTANTES -->
+  <div class="fixed top-6 right-6 z-[100] space-y-3">
+    <template x-for="a in alertas" :key="a.id">
+      <div class="animate-slideIn bg-white shadow-2xl border-l-4 rounded-lg px-5 py-4 flex gap-3 max-w-sm"
+           :class="{
+             'border-green-500': a.tipo==='exito',
+             'border-red-500':   a.tipo==='error',
+             'border-orange-500':a.tipo==='alerta',
+             'border-blue-500':  a.tipo==='info'
+           }">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+             :class="{
+               'bg-green-100 text-green-600':  a.tipo==='exito',
+               'bg-red-100 text-red-600':      a.tipo==='error',
+               'bg-orange-100 text-orange-600':a.tipo==='alerta',
+               'bg-blue-100 text-blue-600':    a.tipo==='info'
+             }">
+          <i class="fa-solid" :class="{
+            'fa-check': a.tipo==='exito',
+            'fa-xmark': a.tipo==='error',
+            'fa-triangle-exclamation': a.tipo==='alerta',
+            'fa-circle-info': a.tipo==='info'
+          }"></i>
+        </div>
+        <div class="flex-1">
+          <div class="text-[13px] font-bold text-mintrab-dark" x-text="a.titulo"></div>
+          <div class="text-[12px] text-slate-600 mt-0.5" x-text="a.mensaje"></div>
+        </div>
+        <button @click="alertas = alertas.filter(x => x.id !== a.id)" class="text-slate-400 hover:text-slate-600">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+    </template>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+          <div style="background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:16px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="width:28px;height:28px;border-radius:8px;background:#eaf1fd;display:flex;align-items:center;justify-content:center;color:#24377d;flex-shrink:0"><i class="fa-solid fa-folder-open" style="font-size:12px"></i></div>
+                <div style="font-size:13.5px;font-weight:700;color:#141d47">Datos generales del expediente</div>
+              </div>
+              <span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;background:{{ registroSel.estadoBg }};color:{{ registroSel.estadoColor }}">{{ registroSel.estadoLabel }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 24px">
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#8b93bf;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Generales</div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
+                  <div><span style="color:#8b93bf">Adjudicación</span><br/><b>{{ registroSel.adjudicacion }}</b></div>
+                  <div><span style="color:#8b93bf">Fecha de registro</span><br/><b>{{ registroSel.fechaActa }}</b></div>
+                  <div><span style="color:#8b93bf">Delegación</span><br/><b>{{ registroSel.delegacionLabel }}</b></div>
+                  <div><span style="color:#8b93bf">Tipo de proceso</span><br/><b>Sanciones</b></div>
+                  <div><span style="color:#8b93bf">Origen del expediente</span><br/><b>{{ registroSel.origen }}</b></div>
+                  <div><span style="color:#8b93bf">Inspector asignado</span><br/><b>{{ registroSel.inspector }}</b></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+                  <button type="button" onClick="{{ descargarAdjudicacion }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:8px;border:1px solid #e6e8f0;background:#f7f8fb;color:#24377d;font-size:12px;font-weight:600;cursor:pointer"><i class="fa-solid fa-file-lines" style="color:#c1352b"></i> Documento de Adjudicación</button>
+                  <sc-if value="{{ registroSel.calculoPrestaciones }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" onClick="{{ descargarPrestaciones }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:8px;border:1px solid #e6e8f0;background:#f7f8fb;color:#24377d;font-size:12px;font-weight:600;cursor:pointer"><i class="fa-solid fa-file-lines" style="color:#c1352b"></i> Cálculo de Prestaciones Laborales</button>
+                  </sc-if>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#8b93bf;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Motivos</div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px">
+                  <div><span style="color:#8b93bf">Motivo</span><br/><span style="display:inline-block;margin-top:2px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fff2e2;color:#b45309">{{ registroSel.motivo }}</span></div>
+                  <div><span style="color:#8b93bf">Submotivo</span><br/><span style="display:inline-block;margin-top:2px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#eaf1fd;color:#24377d">{{ registroSel.submotivo }}</span></div>
+                  <div><span style="color:#8b93bf">Tipo de denuncia</span><br/><span style="display:inline-block;margin-top:2px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#eaf1fd;color:#24377d">{{ registroSel.tipoDenuncia }}</span></div>
+                  <div><span style="color:#8b93bf">Sector</span><br/><span style="display:inline-block;margin-top:2px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#141d47;color:#fff">{{ registroSel.sector }}</span></div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#8b93bf;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Contenido</div>
+                <div style="font-size:12.5px;color:#8b93bf;margin-bottom:4px">Manifestación</div>
+                <div style="background:#f7f8fb;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#1c2333;margin-bottom:12px">{{ registroSel.manifestacionHechos }}</div>
+                <div style="font-size:12.5px;color:#8b93bf;margin-bottom:4px">Norma vulnerada</div>
+                <div style="font-size:12.5px"><b>{{ registroSel.normaVulnerada }}</b></div>
+                <div style="font-size:12.5px;color:#8b93bf;margin:8px 0 4px 0">Prevención formulada</div>
+                <div style="font-size:12.5px"><b>{{ registroSel.prevencionFormulada }}</b></div>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ registroSel.tieneDenunciante }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:16px;margin-bottom:14px">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <div style="width:28px;height:28px;border-radius:8px;background:#eaf1fd;display:flex;align-items:center;justify-content:center;color:#24377d;flex-shrink:0"><i class="fa-solid fa-user" style="font-size:12px"></i></div>
+                <div style="font-size:13.5px;font-weight:700;color:#141d47">Persona denunciante</div>
+              </div>
+              <div style="font-size:10px;font-weight:700;color:#8b93bf;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Nombre completo</div>
+              <div style="font-size:14px;font-weight:700;color:#141d47;margin-bottom:12px">{{ registroSel.denunciante.nombre }}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:12.5px">
+                <div><span style="color:#8b93bf">CUI</span><br/><b>{{ registroSel.denunciante.cui }}</b></div>
+                <div><span style="color:#8b93bf">Dirección</span><br/><b>{{ registroSel.denunciante.direccion }}</b></div>
+                <div><span style="color:#8b93bf">Email</span><br/><b>{{ registroSel.denunciante.email }}</b></div>
+                <div><span style="color:#8b93bf">Teléfono</span><br/><b>{{ registroSel.denunciante.telefono }}</b></div>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:16px;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+              <div style="width:28px;height:28px;border-radius:8px;background:#fdecea;display:flex;align-items:center;justify-content:center;color:#c1352b;flex-shrink:0"><i class="fa-solid fa-building" style="font-size:12px"></i></div>
+              <div style="font-size:13.5px;font-weight:700;color:#141d47">Denunciado</div>
+            </div>
+            <div style="font-size:10px;font-weight:700;color:#8b93bf;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Nombre comercial</div>
+            <div style="font-size:15px;font-weight:700;color:#141d47">{{ registroSel.empleador.razonSocial }}</div>
+            <div style="font-size:12px;color:#8b93bf;margin-bottom:12px">NIT: {{ registroSel.empleador.nit }}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 24px;font-size:12.5px;margin-bottom:12px">
+              <div><span style="color:#8b93bf">Tipo empresa</span><br/><b>{{ registroSel.empleador.tipoEmpresa }}</b></div>
+              <div><span style="color:#8b93bf">Sector</span><br/><b>{{ registroSel.empleador.sector }}</b></div>
+              <div><span style="color:#8b93bf">Actividad</span><br/><b>{{ registroSel.empleador.actividad }}</b></div>
+            </div>
+            <div style="font-size:12.5px;margin-bottom:12px"><span style="color:#8b93bf">Dirección</span><br/><b>{{ registroSel.empleador.direccion }}</b></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 24px;font-size:12.5px">
+              <div><span style="color:#8b93bf">Ubicación</span><br/><b>{{ registroSel.empleador.ubicacion }}</b></div>
+              <div><span style="color:#8b93bf">Email</span><br/><b>{{ registroSel.empleador.email }}</b></div>
+              <div><span style="color:#8b93bf">Teléfono</span><br/><b>{{ registroSel.empleador.telefono }}</b></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px">
+            <div style="background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:16px;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <div style="width:28px;height:28px;border-radius:8px;background:#eaf1fd;display:flex;align-items:center;justify-content:center;color:#24377d;flex-shrink:0"><i class="fa-solid fa-clipboard-check" style="font-size:12px"></i></div>
+                <div style="font-size:13px;font-weight:700;color:#141d47">Datos de inspección</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;margin-bottom:12px;flex:1">
+                <div><span style="color:#8b93bf">Acta</span><br/><b>{{ registroSel.inspeccion.acta }}</b></div>
+                <div><span style="color:#8b93bf">Inspector</span><br/><b>{{ registroSel.inspector }}</b></div>
+                <div><span style="color:#8b93bf">Periodo</span><br/><b>{{ registroSel.inspeccion.periodo }}</b></div>
+                <div><span style="color:#8b93bf">Resultado</span><br/><b>{{ registroSel.inspeccion.resultado }}</b></div>
+                <div><span style="color:#8b93bf">Observación</span><br/><b>{{ registroSel.inspeccion.observacion }}</b></div>
+              </div>
+              <button type="button" onClick="{{ descargarInspeccion }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:8px;border:1px solid #e6e8f0;background:#f7f8fb;color:#24377d;font-size:12px;font-weight:600;cursor:pointer"><i class="fa-solid fa-file-lines" style="color:#c1352b"></i> Acta de inspección</button>
+            </div>
+
+            <div style="background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:16px;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <div style="width:28px;height:28px;border-radius:8px;background:#fff2e2;display:flex;align-items:center;justify-content:center;color:#b45309;flex-shrink:0"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i></div>
+                <div style="font-size:13px;font-weight:700;color:#141d47">Datos de verificación</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;margin-bottom:12px;flex:1">
+                <div><span style="color:#8b93bf">Acta</span><br/><b>{{ registroSel.verificacion.acta }}</b></div>
+                <div><span style="color:#8b93bf">Lugar</span><br/><b>{{ registroSel.verificacion.lugar }}</b></div>
+                <div><span style="color:#8b93bf">Inicio – Fin</span><br/><b>{{ registroSel.verificacion.fechaInicio }} {{ registroSel.verificacion.horaInicio }} – {{ registroSel.verificacion.horaFin }}</b></div>
+                <div><span style="color:#8b93bf">Resultado</span><br/><b>{{ registroSel.verificacion.resultado }}</b></div>
+                <div><span style="color:#8b93bf">Conclusión</span><br/><b>{{ registroSel.verificacion.conclusion }}</b></div>
+              </div>
+              <div style="font-size:10px;font-weight:700;color:#8b93bf;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Prevenciones y propuesta</div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+                <sc-for list="{{ registroSel.verificacion.prevenciones }}" as="p" hint-placeholder-count="2">
+                  <div style="font-size:11.5px;border-bottom:1px solid #f0f1f5;padding-bottom:6px"><b>{{ p.n }}. {{ p.desc }}</b><br/><span style="color:#8b93bf">{{ p.propuesta }} salario(s) mínimo(s) — {{ p.montoTexto }}</span></div>
+                </sc-for>
+              </div>
+              <button type="button" onClick="{{ descargarVerificacion }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:8px;border:1px solid #e6e8f0;background:#f7f8fb;color:#24377d;font-size:12px;font-weight:600;cursor:pointer"><i class="fa-solid fa-file-lines" style="color:#c1352b"></i> Acta circunstanciada</button>
+            </div>
+
+            <sc-if value="{{ registroSel.tieneOperativo }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:16px;display:flex;flex-direction:column">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                  <div style="width:28px;height:28px;border-radius:8px;background:#fdecea;display:flex;align-items:center;justify-content:center;color:#c1352b;flex-shrink:0"><i class="fa-solid fa-bolt" style="font-size:12px"></i></div>
+                  <div style="font-size:13px;font-weight:700;color:#141d47">Datos del operativo</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;margin-bottom:12px;flex:1">
+                  <div><span style="color:#8b93bf">Tipo de operativo</span><br/><b>{{ registroSel.operativo.tipo }}</b></div>
+                  <div><span style="color:#8b93bf">Periodo</span><br/><b>{{ registroSel.operativo.periodo }}</b></div>
+                  <div><span style="color:#8b93bf">Prevención legal</span><br/><b>{{ registroSel.operativo.prevencionLegal }}</b></div>
+                </div>
+                <button type="button" onClick="{{ descargarOperativo }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:8px;border:1px solid #e6e8f0;background:#f7f8fb;color:#24377d;font-size:12px;font-weight:600;cursor:pointer"><i class="fa-solid fa-file-lines" style="color:#c1352b"></i> Acta de operativo</button>
+              </div>
+            </sc-if>
+          </div>
+

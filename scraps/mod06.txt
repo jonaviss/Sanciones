@@ -1,0 +1,3787 @@
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 1 de 30
+ANÁLISIS DE
+PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+
+-- 1 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 2 de 30
+CONTENIDO
+1. RESUMEN ...................................................................................................... 5
+3. OBJETIVOS..................................................................................................... 6
+4. PROCEDIMIENTO OPTIMIZADO ....................................................................... 7
+4.1. DESCRIPCIÓN DEL PROCESO OPTIMIZADO.................................................... 7
+4.1.1. NOTIFICACIÓN DE LA SANCIÓN................................................................. 7
+4.1.1.1. CAMPOS NECESARIOS EN EL PROCESO .................................................. 7
+4.1.1.2. DOCUMENTOS NECESARIOS EN EL PROCESO ......................................... 9
+4.1.1.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA........................................ 9
+4.1.2. Recepción del recurso de revocatoria .................................................. 10
+4.1.2.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 10
+4.1.2.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 10
+4.1.2.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 11
+4.1.3. REVISIÓN DEL INGRESO DE RECURSO DE REVOCATORIA ....................... 12
+4.1.3.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 12
+4.1.3.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 13
+4.1.3.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 13
+4.1.4. GENERACIÓN DE PROVIDENCIA DE ELEVACIÓN Y FIRMA ELECTRÓNICA . 14
+4.1.4.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 14
+4.1.4.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 17
+4.1.4.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 18
+4.1.5. TRASLADO A SECRETARÍA GENERAL.................................................... 19
+4.1.5.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 19
+4.1.5.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 19
+4.1.5.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 20
+4.1.6. RESOLUCIÓN DEL RECURSO EN SECRETARÍA GENERAL ......................... 21
+4.1.6.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 21
+
+-- 2 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 3 de 30
+4.1.6.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 22
+4.1.6.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 23
+4.1.7. Notificación de la resolución del recurso .............................................. 23
+4.1.7.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 24
+4.1.7.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 25
+4.1.7.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 26
+4.1.8. Retorno de información a IGT ............................................................. 28
+4.1.8.1. CAMPOS NECESARIOS EN EL PROCESO ................................................ 28
+4.1.8.2. DOCUMENTOS NECESARIOS EN EL PROCESO ....................................... 29
+4.1.8.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA...................................... 29
+5. ROLES DE USUARIO ...................................................................................... 30
+
+-- 3 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 4 de 30
+RECURSO DE REVOCATORIA
+
+-- 4 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 5 de 30
+1. RESUMEN
+El presente documento describe la optimización del procedimiento del Recurso Administrativo de
+Revocatoria que se presenta ante la Inspección General de Trabajo (IGT), desde la notificación de la sanción
+hasta el retorno de la resolución emitida por la autoridad superior.
+La optimización consiste en transformar el procedimiento manual y soporte físico hacia un flujo digital e
+integrado, en el que cada fase del proceso (notificación, interposición y revisión del recurso, elevación,
+traslado a Secretaría General, resolución y retorno a la IGT) se gestiona mediante un expediente
+electrónico único.
+El procedimiento optimizado incorpora la notificación a través de aplicación móvil con firma digital y
+geolocalización, la validación automática de plazos legales, el control de estados del expediente, la
+conformación automática de paquetes digitales para el traslado entre dependencias, y la trazabilidad
+completa de cada actuación. Con ello se busca reducir tiempos, eliminar el desplazamiento físico de
+expedientes, asegurar el cumplimiento de los plazos legales y garantizar la integridad y disponibilidad de
+la información a lo largo de todo el trámite.
+2. ANTECEDENTES
+La Inspección General de Trabajo, en ejercicio de sus facultades, emite resoluciones de sanción por el
+incumplimiento de las prevenciones formuladas. Contra dichas resoluciones de sanción, la persona o
+entidad sancionada puede interponer el recurso administrativo de revocatoria dentro del plazo de 48
+horas contado a partir de la notificación, conforme al marco normativo laboral aplicable, principalmente
+el Código de Trabajo.
+En el procedimiento manual vigente, el recurso se recibe en forma física, se registra en controles internos
+de la Inspección General de Trabajo, la persona que recibe traslada al delegado departamental, quien
+elabora la providencia para remitir el expediente a la autoridad competente. Este trámite presenta
+limitaciones relevantes: dependencia de documentos físicos, ausencia de control automatizado de los
+plazos legales, falta de trazabilidad sobre el estado del expediente, tiempos prolongados en los traslados
+entre dependencias y un plazo de resolución por parte de la autoridad superior que no se encuentra
+determinado dentro del proceso manual analizado.
+La autoridad que resuelve el recurso es el Despacho Ministerial de Trabajo y Previsión Social, cuya
+resolución puede declarar:
+a) Con lugar el recurso de revocatoria, el delegado departamental elabora la resolución de archivo.
+b) Sin lugar el recurso de revocatoria, la resolución de sanción queda firme y constituye título
+ejecutivo.
+c) Con lugar parcialmente el recurso de revocatoria; el delegado departamental emite una nueva
+resolución dando cumplimiento a lo resuelto, para lo cual deberá asignar un número diferente de
+resolución. Conforme a los artículos 417 y 426 del Código de Trabajo. Estas condiciones evidencian
+la necesidad de un procedimiento optimizado que digitalice e integre cada fase del proceso.
+
+-- 5 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 6 de 30
+3. OBJETIVOS
+Objetivo General:
+Optimizar y digitalizar el procedimiento del Recurso Administrativo de Revocatoria presentado ante la IGT,
+mediante un expediente electrónico único e integrado que garantice la trazabilidad, el cumplimiento de
+los plazos legales y la eficiencia en la gestión, desde la notificación de la sanción hasta el retorno de la
+resolución a la IGT.
+Objetivos Específicos:
+1. Digitalizar la notificación de las resoluciones mediante aplicación móvil con firma digital,
+geolocalización y registro automático de fecha y hora, asegurando la certeza jurídica de la diligencia.
+2. Automatizar el control de los plazos legales, en particular el plazo de 48 horas hábiles para la
+interposición del recurso, mediante contadores y alertas que eviten el incumplimiento de plazos.
+3. Establecer un control de estados del expediente que permita conocer en todo momento la situación
+procesal del trámite y priorizar su atención.
+4. Integrar el traslado electrónico de expedientes entre la IGT y Secretaría General del Ministerio de
+Trabajo y Previsión Social mediante paquetes digitales completos, eliminando el desplazamiento físico
+de documentos.
+5. Garantizar la trazabilidad integral del procedimiento, registrando en el histórico del expediente todas
+las fechas, acciones, responsables y resultados de cada fase.
+6. Vincular automáticamente la resolución emitida por la autoridad superior al expediente original e
+iniciar de forma automatizada las etapas subsiguientes que correspondan, según el sentido de la
+resolución.
+
+-- 6 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 7 de 30
+4. PROCEDIMIENTO OPTIMIZADO
+4.1. DESCRIPCIÓN DEL PROCESO OPTIMIZADO
+4.1.1. NOTIFICACIÓN DE LA SANCIÓN
+El proceso inicia cuando la Inspección General de Trabajo (IGT) notifica a la persona sancionada mediante
+aplicación móvil Android. Un notificador designado se traslada al domicilio o centro de trabajo con
+geolocalización del sitio capturada durante la inspección. La persona notificada firma digitalmente en la
+aplicación, registrando automáticamente la fecha, hora y geolocalización. Desde este momento, el sistema
+inicia un contador automático de 48 horas hábiles durante las cuales el sancionado puede interponer el
+recurso de revocatoria a partir del día hábiles siguiente de realizada. La constancia de notificación (con
+firma digital) queda resguardada en el expediente digital. El estado del expediente cambia a "En plazo de
+recurso de revocatoria".
+4.1.1.1. CAMPOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de
+Campo
+¿Es
+Obligatorio?
+¿Es Lista
+Desplegable?
+¿Se muestra
+en
+notificación
+?
+Valores/Descripción Origen
+1. Número de
+resolución
+Identificador único
+de la resolución
+sancionatoria que se
+notifica
+Texto Sí No Sí
+Formato: RI1-R-XXXX-
+XXXXX CORRELATIVO
+XXXXX-XXXX
+Fase Sanción
+(heredado)
+2. Código de
+adjudicación
+Identificador único
+del expediente
+administrativo
+Texto Sí No Sí Formato: R-XXXX-XXXXX-
+XXXX
+Fase Sanción
+(heredado)
+3. Fecha de
+notificación
+Fecha en que se
+realiza la
+notificación
+Fecha Sí No Sí dd/mm/yyyy Módulo 06
+(NUEVO)
+4. Hora de
+notificación
+Hora exacta de la
+entrega de
+notificación
+Hora Sí No Sí hh:mm (formato 24 horas) Módulo 06
+(NUEVO)
+5.
+Departamento
+donde se llevó
+a cabo la
+inspección
+Ubicación
+geográfica del sitio
+notificado
+Lista Sí Sí Sí Catálogo oficial de
+estadísticas
+Fase Inspección
+(heredado)
+6.
+Municipio
+donde se llevó
+a cabo la
+inspección
+Municipio donde se
+realiza la
+notificación
+Texto Sí No Sí Texto libre Fase Inspección
+(heredado)
+7.
+Dirección
+completa
+donde se llevó
+a cabo la
+inspección
+Domicilio o centro
+de trabajo donde se
+entrega la
+notificación
+Texto largo Sí No Sí
+Avenida, calle, número,
+oficina, zona, municipio,
+departamento
+Fase Inspección
+(heredado)
+8. Nombre de la
+empresa
+Razón social o
+nombre completo
+del sancionado
+Texto Sí No Sí Texto libre Fase Recepción
+(heredado)
+9. Tipo de entidad Indica si es persona
+natural o jurídica Lista Sí Sí No
+Persona Natural, Persona
+Jurídica
+(Empresa/Sociedad)
+Fase Recepción
+(heredado)
+10. CUI Código único de
+identificación Texto Sí No No Formato: XXXX-XXXXX-
+XXXX o RUT
+Fase Recepción
+(heredado)
+11.
+Geolocalización
+esperada (de
+inspección)
+Coordenadas GPS
+del sitio registrado
+en inspección
+Texto Sí No No Latitud, Longitud Fase Inspección
+(heredado)
+12. Geolocalización
+de notificación
+Coordenadas GPS
+exactas donde se
+realizó la
+notificación
+Texto Sí No No Latitud, Longitud Módulo 06
+(NUEVO)
+13.
+Validación de
+dirección vs
+GPS
+Confirmación de que
+GPS coincide con
+dirección esperada
+Booleano Sí No No Sí / No (margen de
+tolerancia: ±50 metros)
+Módulo 06
+(NUEVO)
+
+-- 7 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 8 de 30
+No. Campo Descripción Tipo de
+Campo
+¿Es
+Obligatorio?
+¿Es Lista
+Desplegable?
+¿Se muestra
+en
+notificación
+?
+Valores/Descripción Origen
+14.
+Nombre
+completo del
+notificador
+Nombre completo
+del servidor público
+que realiza la
+notificación
+Texto Sí No Sí Texto libre – Usuario
+interno del sistema IGT
+Módulo 06
+(NUEVO)
+15.
+Firma del
+notificador
+(manuscrita/es
+caneo)
+Evidencia física de
+que el notificador
+compareció
+Archivo
+binario Sí No Sí Imagen escaneada Módulo 06
+(NUEVO)
+16.
+Nombre de
+quien recibe la
+notificación
+Nombre completo
+de la persona que
+efectivamente
+recibió
+Texto Sí No Sí Texto libre Módulo 06
+(NUEVO)
+17. CUI quien
+recibe
+Identificación de la
+persona que recibió
+y firma
+Texto No No No Formato: XXXX-XXXXX-
+XXXX
+Módulo 06
+(NUEVO)
+18. Cargo/relación
+de quien recibe
+Especifica relación
+con el sancionado
+(propietario,
+representante, etc.)
+Lista Sí Sí No
+Propietario/Representante
+Legal, Administrador,
+Gerente General,
+Contador, Recepcionista,
+Trabajador, Otro
+Módulo 06
+(NUEVO)
+19. Firma digital en
+App Android
+Firma digital
+capturada mediante
+pantalla táctil (stylus
+o dedo) en App
+Archivo
+binario Sí No No
+Imagen/firma digital en
+formato vectorial o
+rasterizado capturada en
+área interactiva
+Módulo 06
+(NUEVO)
+20.
+Fecha/Hora
+exacta de
+notificación
+Capturado por
+sistema al momento
+de firma
+Fecha/Hora Sí No No dd/mm/yyyy hh:mm:ss Módulo 06
+(NUEVO)
+21.
+Fotografía de
+acta de
+notificación
+Evidencia
+fotográfica del acto
+de notificación
+Archivo
+binario No No No Imagen JPG/PNG Módulo 06
+(NUEVO)
+22. Notificación
+exitosa
+Indica si la
+notificación se
+realizó
+correctamente
+Booleano Sí No No Sí / No Módulo 06
+(NUEVO)
+23. Motivo de no
+notificación
+Razón por la cual no
+se pudo notificar Lista No Sí Sí
+Dirección Inexacta, No
+existe la Dirección,
+Persona a Notificar
+Falleció, Lugar
+Desocupado, Persona
+fuera del país, Datos no
+concuerdan
+Módulo 06
+(NUEVO)
+24. Observaciones
+del notificador
+Detalles adicionales
+o circunstancias
+especiales
+Texto largo No No Sí
+Texto libre (ej: Entrega a
+tercero, Persona requirió
+explicación, Dificultad de
+acceso, etc.)
+Módulo 06
+(NUEVO)
+25.
+Número de
+intento de
+notificación
+Secuencia de
+intentos realizados Numérico Sí No No 1, 2, 3, N (contador
+automático de reintentos)
+Módulo 06
+(NUEVO)
+26.
+Fecha/Hora de
+intento
+anterior
+Si hubo reintentos,
+registra fecha/hora
+del intento previo
+Fecha/Hora No No No dd/mm/yyyy hh:mm:ss Módulo 06
+(NUEVO)
+27. Permitir
+reintento
+Flag que indica si se
+puede realizar otro
+intento
+Booleano Sí No No Sí / No Módulo 06
+(NUEVO)
+28. Plazo de 48
+horas iniciado
+Bandera que indica
+que el contador ha
+comenzado
+Booleano Sí No No Sí / No Módulo 06
+(NUEVO)
+29. Fecha/Hora de
+inicio de plazo
+Momento exacto en
+que inician las 48
+horas
+Fecha/Hora Sí No No dd/mm/yyyy hh:mm:ss Módulo 06
+(NUEVO)
+30.
+Fecha/Hora de
+vencimiento de
+plazo
+Momento en que
+vencen las 48 horas
+hábiles
+Fecha/Hora Sí No No dd/mm/yyyy hh:mm:ss Módulo 06
+(NUEVO)
+31. Días hábiles
+contabilizados
+Cantidad de días
+hábiles en el plazo
+de 48 horas
+Numérico Sí No No 2 días hábiles Módulo 06
+(NUEVO)
+32.
+Número de
+seguimiento/co
+ntrol
+Código único para
+vincular PDF
+impreso con registro
+digital
+Texto Sí No Sí (impreso
+en PDF)
+QR o código numérico
+único
+Módulo 06
+(NUEVO)
+
+-- 8 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 9 de 30
+4.1.1.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1. Resolución de
+sanción
+Documento emitido
+por la IGT que contiene
+la sanción impuesta y
+que se da a conocer al
+notificado.
+Documento
+(PDF adjunto) Sí No Se hereda del
+expediente.
+2. Cédula de
+notificación
+Documento que
+acredita el acto de
+notificación, con datos
+del notificado, lugar,
+fecha, hora y firma.
+Documento
+(generado por
+el sistema)
+Sí No
+Generado
+automáticamente
+con copia de ley de
+la resolución de
+sanción.
+3.
+Constancia de
+notificación con
+firma digital
+Comprobante final de
+la diligencia con firma
+electrónica del
+notificado, fecha, hora
+y geolocalización.
+Documento
+(generado por
+el sistema)
+Sí No
+Se resguarda
+automáticamente
+en el expediente
+digital.
+4.1.1.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1. Asignación de notificación a
+notificador
+Permite designar al servidor de la IGT
+responsable de practicar la notificación y
+enviar el caso a su aplicación móvil.
+Garantiza la trazabilidad de quién realiza cada
+diligencia y organiza la carga de trabajo del
+personal notificador.
+2. Notificación mediante
+aplicación móvil Android
+Habilita al notificador para realizar la diligencia
+en campo desde un dispositivo móvil, con
+acceso a los datos del expediente y a la cédula
+de notificación.
+Sustituye el proceso manual en papel,
+agilizando la diligencia y permitiendo el registro
+inmediato de la notificación.
+3. Captura automática de
+geolocalización
+Registra de forma automática las coordenadas
+GPS del lugar al momento de practicar la
+notificación.
+Brinda certeza del lugar exacto donde se realizó
+la diligencia y respalda su validez legal.
+4. Registro automático de fecha
+y hora
+Marca de forma automática la fecha, hora y
+minutos exactos en que se efectúa la
+notificación.
+Permite calcular con precisión el inicio del plazo
+legal y evita errores de llenado manual.
+5. Firma digital del notificado Permite que la persona notificada firme
+electrónicamente en la aplicación.
+Acredita la recepción de la notificación con
+validez legal y elimina el uso de firmas en papel.
+6. Registro de notificación no
+realizada
+Permite documentar cuando la diligencia no se
+concreta, seleccionando la causa
+correspondiente.
+Deja constancia de los intentos fallidos y orienta
+las acciones posteriores (reprogramación o
+nuevo intento).
+7. Generación automática de la
+constancia de notificación
+Produce automáticamente el documento que
+acredita la diligencia con firma, fecha, hora y
+geolocalización.
+Estandariza el comprobante y asegura que toda
+notificación quede debidamente documentada.
+8. Contador automático del
+plazo de revocatoria
+Inicia y controla automáticamente el conteo de
+las 48 horas hábiles a partir del día siguiente de
+la notificación.
+Asegura el control exacto del plazo legal para
+interponer el recurso, evitando cálculos
+manuales.
+9. Resguardo en el expediente
+digital
+Almacena automáticamente la constancia y los
+documentos de la notificación dentro del
+expediente electrónico.
+Centraliza la información, facilita su consulta y
+garantiza la conservación de los documentos.
+10. Actualización automática del
+estado del expediente
+Cambia el estado del expediente al concluir la
+notificación.
+Mantiene informado al personal sobre la
+situación procesal y habilita la siguiente etapa
+del proceso.
+11. Notificación electrónica por
+correo
+Envía automáticamente la cédula y la
+resolución de sanción al correo electrónico
+recopilado durante la fase de inspección.
+Refuerza la notificación con un medio
+electrónico adicional, agiliza la entrega y deja
+respaldo del envío al sancionado.
+
+-- 9 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 10 de 30
+4.1.2. Recepción del recurso de revocatoria
+El personal de ventanilla de la IGT recibe el documento, accede al sistema y busca el expediente mediante
+el código de adjudicación, la ventanilla adjunta al expediente digital todos los documentos presentados:
+memorial de revocatoria y documentos adjuntos. El sistema registra fecha y hora de recepción,
+identificando al usuario de ventanilla. El recurso se envía automáticamente a la bandeja del delegado
+departamental de IGT para su conocimiento y gestión correspondiente. El estado del expediente cambia
+a "Recurso recibido - Pendiente de traslado ".
+4.1.2.1. CAMPOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de
+Campo
+¿Es
+Obligatorio?
+¿Es Lista
+Desplegable?
+¿Se muestra
+en
+notificación
+?
+Valores/Descripción Origen
+1. Fecha de
+Recepción
+Fecha en que se
+recibe el recurso de
+revocatoria en
+ventanilla
+Fecha Sí No Sí Formato: DD/MM/AAAA Sistema
+(automático)
+2. Hora de
+Recepción
+Hora exacta en que
+se recibe el
+documento
+Hora
+Sí No No Formato 24 horas Sistema
+(automático)
+3.
+Nombre de
+persona quien
+recibe solicitud
+Nombre del usuario
+de ventanilla que
+realiza la recepción
+Texto Sí No Sí Nombre completo Sistema (usuario
+autenticado)
+4. Código de
+adjudicación
+Identificador del
+expediente al que
+corresponde el
+recurso
+Texto Sí No Sí Código único del
+expediente
+Fase Sanción
+(heredado)
+5. Nombre del
+sancionado
+Nombre de la
+persona o entidad
+que presenta el
+recurso
+Texto Sí No Sí Según expediente Sistema
+6.
+CUI de la
+persona que
+está
+entregando la
+solicitud
+Código único de
+identificación Texto Sí No No Formato: XXXX-XXXXX-
+XXXX
+Fase Recepción
+(heredado)
+7.
+Validación de
+plazo (48
+horas)
+Indica si el recurso
+fue presentado
+dentro del plazo
+legal
+Booleano Sí No Sí Sí / No Sistema
+(automático)
+8. Observaciones
+de recepción
+Comentarios
+adicionales sobre la
+documentación
+recibida
+Texto No No No Campo abierto Usuario
+9. Documento
+digital
+Archivos
+digitalizados del
+recurso y
+documentos
+Archivo Sí No Si PDF Usuario
+4.1.2.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1. Memorial de recurso de
+revocatoria
+Documento principal
+donde el sancionado
+interpone
+formalmente el
+recurso contra la
+resolución
+Documento
+PDF Si No
+Presentado por el
+sancionado dentro
+de 48 horas
+2. Anexos/Documentación
+de apoyo
+Documentos que
+acompañan al
+memorial como
+evidencia para
+sustentar el recurso
+Documentos
+múltiples (PDF,
+imágenes,
+etc.)
+No No
+Cantidad variable
+según caso (0 a N
+documentos)
+
+-- 10 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 11 de 30
+No. Campo Descripción Tipo de Campo ¿Es Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+3.
+Expediente
+administrativo
+completo
+Conjunto integrado
+de todos los
+documentos de fases
+previas (recepción,
+inspección,
+verificación, sanción)
+Expediente
+digital
+Sí No Recuperado del
+sistema (heredado
+de fases previas)
+4.
+Resolución
+sancionatoria original
+Documento que
+contiene la resolución
+de sanción que se
+está impugnando
+Documento
+PDF
+Sí No Extraído del
+expediente (Fase
+Sanción)
+5.
+Constancia de
+notificación de sanción
+Documento que
+acredita que se
+notificó la resolución
+sancionatoria
+Documento
+PDF
+Sí No Extraído del sistema
+(Módulo 06 - Fase
+Notificación)
+6.
+Validación de plazo Reporte del sistema
+que confirma que el
+recurso fue recibido
+dentro del plazo legal
+de48 horas
+Documento de
+sistema
+Sí No Generado
+automáticamente
+(auditoría del
+sistema)
+4.1.2.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1.
+Búsqueda de expediente por
+código de adjudicación
+Sistema permite a ventanilla buscar e
+identificar el expediente administrativo
+mediante el ingreso del código de adjudicación
+único (formato R-XXXX-XXXXX-XXXX)
+Acceso rápido y seguro al expediente correcto,
+evita errores de identificación
+2.
+Validación automática de plazo
+de 48 horas
+Sistema valida automáticamente si el recurso
+se recibe dentro de las 48 horas contadas a
+partir del día siguiente de realizada la
+notificación exitosa de la sanción, el sistema
+debe permitir el registro fuera del plazo legal
+Cumplimiento del requisito legal,
+3.
+Visualización integrada del
+expediente completo
+Ventanilla visualiza en una sola pantalla toda la
+información del expediente: datos de
+recepción, inspección, verificación, sanción,
+notificación
+Evaluación rápida de contexto, validación de
+concordancia de datos
+4.
+Carga de documento principal
+(Memorial de recurso)
+Sistema permite adjuntar el memorial de
+revocatoria presentado por el sancionado en
+formato PDF
+Registro formal del documento principal del
+recurso en expediente digital
+5. Carga de documentos anexos
+múltiples
+Sistema permite cargar múltiples documentos
+de apoyo/anexos sin límite de cantidad
+Flexibilidad para que el sancionado presente
+evidencia completa del recurso
+6. Validación de formato de
+documentos
+Sistema valida que documentos cargados sean
+en formato PDF o imagen (JPG, PNG)
+Garantiza compatibilidad y preservación de
+documentos en expediente digital
+7. Validación de integridad de
+documento principal
+Sistema valida que al menos el memorial
+(documento principal) sea obligatorio y esté
+presente
+Evita recepción incompleta de recursos
+8. Registro automático de fecha
+y hora de recepción
+Sistema captura automáticamente la fecha y
+hora exacta (timestamp) en que ventanilla
+ingresa el recurso
+Auditoría y prueba de oportunidad de
+presentación
+9. Identificación automática de
+usuario de ventanilla
+Sistema registra automáticamente quién (qué
+usuario) recibió el recurso basado en sesión
+activa
+Trazabilidad de responsables, auditoría de
+acciones
+10. Generación automática de
+constancia de recepción
+Sistema genera automáticamente documento
+PDF que acredita la recepción formal del
+recurso
+Comprobante para el sancionado, evidencia en
+expediente
+11. Cálculo automático de
+foliación
+Sistema asigna automáticamente números de
+folio secuenciales a documentos nuevos
+Organización e identificación única de páginas
+en expediente
+12. Envío automático a bandeja
+del delegado
+Una vez recibido el recurso, sistema envía
+automáticamente a la bandeja de pendientes
+del delegado para su diligenciamiento
+Flujo automático, evita pasos manuales de
+derivación
+13. Cambio automático de estado
+del expediente
+Sistema actualiza estado del expediente a
+"Recurso recibido - " conocimiento y gestión
+Visibilidad del progreso en el proceso, control
+de estados
+
+-- 11 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 12 de 30
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+14. Notificación automática al
+delegado
+Sistema envía notificación (email, SMS,
+notificación en app) al delegado informando
+de nuevo recurso en bandeja
+Alertas inmediatas, no hay retraso en inicio de
+validación
+15. Conteo automático de
+documentos adjuntos
+Sistema cuenta y registra cantidad total de
+documentos adjuntos (memorial + anexos) Auditoría, validación de completitud
+16. Vista previa de documentos
+cargados
+Ventanilla puede visualizar preview de
+documentos antes de confirmar carga
+Validación de que documentos sean legibles y
+correctos
+17. Eliminación/reemplazo de
+documentos cargados
+Ventanilla puede eliminar o reemplazar
+documentos si se carga erróneamente antes
+de enviar a delegado
+Corrección de errores sin rechazar todo el
+proceso
+18. Guardado temporal de
+recepción
+Si ventanilla no completa la carga en una
+sesión, sistema permite guardar en estado
+borrador y continuar después
+Flexibilidad, no pierde información ingresada
+19. Validación de coherencia de
+datos
+Sistema compara información del expediente
+existente con datos del memorial de recurso
+para identificar inconsistencias
+Alerta a ventanilla de posibles errores antes de
+enviar
+4.1.3. REVISIÓN DEL INGRESO DE RECURSO DE REVOCATORIA
+El delegado departamental recibe el recurso en su bandeja y accede a la vista completa del expediente
+digital. Puede revisar todas las fases previas del procedimiento: datos de recepción, hallazgos de
+inspección, análisis de verificación, resolución de sanción con todos sus documentos, y la constancia de
+notificación con firma digital. Ahora visualiza también el nuevo memorial de revocatoria con sus anexos.
+El delegado valida la integridad de la información, verificando que los datos sean correctos, los
+documentos estén completos, los campos obligatorios llenos, y que todo sea concordante. Si identifica
+errores o información incompleta, el sistema procede a generar automáticamente la providencia de
+traslado a la Secretaria General del Ministerio de Trabajo y Previsión Social.
+4.1.3.1. CAMPOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+1. Número de
+adjudicación
+Identificador único del
+expediente sobre el
+que se interpone el
+recurso.
+Texto Sí No Se hereda del
+expediente.
+2.
+Número de
+resolución de
+sanción
+Resolución impugnada
+mediante el recurso de
+revocatoria.
+Texto Sí No Se hereda del
+expediente.
+3. Nombre de la
+empresa
+Persona individual o
+jurídica que interpone
+el recurso.
+Texto Sí No
+Nombre completo o
+razón social. Se hereda
+del expediente.
+4. Fecha de ingreso
+del recurso
+Fecha en que el
+memorial de
+revocatoria ingresó al
+sistema.
+Fecha (captura
+automática) Sí No
+Registrada
+automáticamente al
+recibirse en bandeja.
+5.
+Delegado
+departamental
+asignado
+Servidor responsable
+de revisar y validar el
+ingreso del recurso.
+Selección Sí Sí Catálogo de delegados
+departamentales.
+6. Verificación de
+datos correctos
+Confirmación de que
+los datos del
+expediente y del
+recurso son correctos.
+Selección
+(checklist) Sí Sí Conforme / No
+conforme.
+7.
+Verificación de
+documentos
+completos
+Confirmación de que el
+memorial y sus anexos
+están completos.
+Selección
+(checklist) Sí Sí Conforme / No
+conforme.
+
+-- 12 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 13 de 30
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+8.
+Verificación de
+campos
+obligatorios
+Confirmación de que
+todos los campos
+obligatorios están
+debidamente llenos.
+Selección
+(checklist) Sí Sí Conforme / No
+conforme.
+9. Verificación de
+concordancia
+Confirmación de que la
+información es
+concordante entre las
+fases del expediente.
+Selección
+(checklist) Sí Sí Conforme / No
+conforme.
+10. Resultado de la
+validación
+Decisión del delegado
+sobre el ingreso del
+recurso.
+Selección Sí Sí Aprobado / Rechazado.
+11.
+Fecha y hora de
+elaboración de
+providencia a
+Momento en que el
+delegado emite su
+decisión.
+Fecha y hora
+(captura
+automática)
+Sí No
+Registrada
+automáticamente por el
+sistema.
+12. Estado del
+expediente
+Situación del
+expediente tras la
+revisión.
+Selección
+(actualización
+automática)
+Sí No
+" Traslado a la Secretaría
+General del Ministerio de
+Trabajo y Previsión
+Social.
+4.1.3.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1.
+Memorial de
+recurso de
+revocatoria
+Escrito presentado por
+el recurrente en el que
+interpone el recurso
+contra la resolución de
+sanción.
+Documento
+(PDF adjunto) Sí No
+Documento
+principal de la fase,
+sujeto a revisión y
+validación.
+2. Anexos del recurso
+Documentos de
+respaldo que la
+recurrente adjunta al
+memorial.
+Documento
+(PDF adjunto) No No
+Pruebas o
+documentación de
+soporte que
+acompañan al
+memorial.
+3. Resolución de
+sanción
+Resolución impugnada,
+disponible para
+consulta del delegado
+durante la revisión.
+Documento
+(consulta del
+expediente)
+Sí No Se hereda del
+expediente.
+4.
+Constancia de
+notificación con
+firma digital
+Comprobante de la
+notificación de la
+sanción, que el
+delegado consulta para
+verificar el plazo y la
+concordancia.
+Documento
+(consulta del
+expediente)
+Sí No Se hereda de la fase
+de notificación.
+4.1.3.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1. Bandeja de recepción de
+recursos
+Muestra al delegado departamental los recursos
+de revocatoria que ingresan y quedan
+pendientes de revisión.
+Centraliza el trabajo del delegado y permite
+identificar de forma ordenada los recursos por
+atender.
+2. Alerta de ingreso de
+nuevo recurso
+Notifica automáticamente al delegado cuando
+un nuevo recurso ingresa a su bandeja.
+Asegura la atención oportuna de los recursos y evita
+demoras por revisión manual de la bandeja.
+3. Filtros por estado del
+expediente
+Permite filtrar y ordenar los expedientes de la
+bandeja según el estado
+1. Recurso ingresado
+2. Pendiente de revisión
+3. Pendiente de traslado
+4. Recurso trasladado
+5. Sin recurso interpuesto
+Agiliza la localización de expedientes y facilita la
+priorización del trabajo del delegado.
+
+-- 13 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 14 de 30
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+4.
+Conteo de días para
+trasladar a Secretaria
+General del Ministerio
+de Trabajo y Previsión
+Social
+Muestra de forma visible los días transcurridos
+Desde la presentación del recurso hasta el
+traslado a la Secretaria General de Trabajo y
+Previsión Social
+Permite monitorear el cumplimiento de los tiempos
+de gestión del expediente, asegurando el traslado
+oportuno del recurso a la Secretaría General
+5.
+Validación automática
+del plazo de
+interposición
+Verifica automáticamente, contra el contador de
+la fase de notificación, si el recurso fue
+presentado dentro de las 48 horas hábiles a
+partir del día siguiente de notificado.
+Constituye un control de fondo que identifica
+recursos extemporáneos antes de elevar el
+expediente.
+6. Vista completa del
+expediente digital
+Permite consultar todas las fases previas del
+procedimiento: recepción, hallazgos de
+inspección, análisis de verificación, resolución de
+sanción y constancia de notificación.
+Brinda al delegado una visión integral del caso para
+trasladar a la Secretaria General del Ministerio de
+Trabajo y Previsión Social
+7. Visualización del
+memorial y anexos
+Despliega el nuevo memorial de revocatoria
+junto con los documentos de respaldo adjuntos.
+Facilita la revisión del recurso recién ingresado sin
+necesidad de documentos físicos.
+8. Validación de integridad
+de la información
+Habilita una lista de verificación para confirmar
+datos correctos, documentos completos,
+campos obligatorios llenos y concordancia.
+Estandariza la revisión y reduce el riesgo de elevar
+expedientes con errores o información incompleta.
+9. Carga de documentos
+por parte del delegado
+Permite al delegado sustituir documentos que
+hayan sido cargados erróneamente por
+ventanilla durante la revisión del expediente.
+Para realizar el cambio, deberá contar con el
+documento correcto que respalde la gestión. El
+sistema registrará la sustitución efectuada y
+conservará la trazabilidad del documento
+reemplazado, manteniendo el historial de
+versiones correspondiente.
+Agiliza la tramitación del expediente mediante la
+sustitución de documentos cargados erróneamente
+por ventanilla, garantizando la integridad de la
+información y manteniendo la trazabilidad de los
+cambios realizados por el delegado.
+10.
+Generación automática
+de la providencia de
+traslado
+Produce automáticamente la providencia de
+traslado
+Agiliza el trámite, evita la elaboración manual del
+documento y reduce errores.
+11.
+Registro de trazabilidad
+de la generación de la
+providencia de traslado
+Almacena el delegado responsable, la decisión
+tomada, las observaciones y la fecha y hora de la
+generación de la providencia
+Garantiza la trazabilidad y respaldo de cada decisión
+dentro del expediente digital.
+4.1.4. GENERACIÓN DE PROVIDENCIA DE TRASLADOY FIRMA ELECTRÓNICA
+Una vez aprobado, el sistema genera automáticamente un documento de providencia de traslado basado
+en una plantilla configurable. El delegado visualiza una vista previa del documento para validar que se
+generó correctamente. Si es necesario realizar ajustes a la providencia, un administrador del sistema
+puede actualizar la plantilla sin requerir desarrollo de código. Una vez que el delegado valida que la
+providencia es correcta, autoriza su firma. El delegado aplica su firma electrónica avanzada al documento,
+sellando digitalmente la providencia con autenticación de su identidad. La providencia firmada se
+incorpora al expediente y no puede ser modificada. El estado cambia a "Providencia firmada - Listo para
+traslado".
+4.1.4.1. CAMPOS NECESARIOS EN EL PROCESO
+No
+.
+Campo Descripción Tipo de
+Campo
+¿Es
+Obligatori
+o?
+¿Es Lista
+Desplegabl
+e?
+¿Se
+muestra
+en
+notificació
+n?
+Valores/Descripción Origen
+1.
+Número de
+providencia
+Identificador
+único de la
+providencia de
+elevación
+asignado
+Texto Sí No Sí Formato: PROV-XXXX-
+XXXXX (generado
+automáticamente)
+Módulo 06
+(NUEVO)
+
+-- 14 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 15 de 30
+No
+.
+Campo Descripción Tipo de
+Campo
+¿Es
+Obligatori
+o?
+¿Es Lista
+Desplegabl
+e?
+¿Se
+muestra
+en
+notificació
+n?
+Valores/Descripción Origen
+automáticamente
+por sistema
+2.
+Fecha de
+generación
+de
+providencia
+Fecha en que se
+genera
+automáticamente
+la providencia
+Fecha Sí No Sí dd/mm/yyyy
+(registrado
+automáticamente)
+Módulo 06
+(NUEVO)
+3.
+Plantilla de
+providencia
+utilizada
+Identificación de
+cuál plantilla
+configurable se
+utilizó para
+generar
+Texto Sí No No Nombre o versión de
+plantilla (ej: "Plantilla
+Revocatoria v1.0")
+Módulo 06
+(NUEVO)
+4.
+Versión de
+plantilla
+Número de
+versión de la
+plantilla al
+momento de
+generación
+Texto Sí No No v1.0, v1.1, v2.0, etc. Módulo 06
+(NUEVO)
+5.
+Contenido de
+providencia
+generado
+Texto completo
+de la providencia
+que se genera
+automáticamente
+desde plantilla
+Texto
+largo
+Sí No Sí Generado desde
+plantilla con campos
+dinámicos
+completados
+Módulo 06
+(NUEVO)
+6.
+Datos de
+expediente
+incorporados
+Información del
+expediente que
+se incorpora
+automáticamente
+(número
+resolución,
+adjudicación,
+nombres, etc.)
+Texto Sí No Sí Datos extraídos del
+expediente
+(resolución,
+adjudicación,
+sancionado, multa,
+etc.)
+Fase Sanción
+(heredado)
+7.
+Vista previa
+de
+providencia
+Documento PDF
+generado para
+que delegado
+revise antes de
+firmar
+Document
+o PDF
+Sí No No Vista previa completa
+e idéntica a lo que se
+firmará
+Módulo 06
+(NUEVO)
+8.
+Delegado
+que valida
+providencia
+Nombre
+completo del
+delegado
+departamental
+que revisa la vista
+previa
+Texto Sí No No Identificado por sesión
+activa del usuario
+Módulo 06
+(NUEVO)
+9.
+Fecha/Hora
+de revisión
+de vista
+previa
+Momento exacto
+en que delegado
+revisa la vista
+previa
+Fecha/
+Hora
+Sí No No dd/mm/yyyy hh:mm:ss
+(capturado
+automáticamente)
+Módulo 06
+(NUEVO)
+10.
+Observacion
+es de
+delegado
+sobre
+providencia
+Notas del
+delegado si
+identifica errores
+o necesita ajustes
+en plantilla
+Texto
+largo
+No No No Texto libre (opcional) Módulo 06
+(NUEVO)
+11.
+Aprobación
+de vista
+previa
+Confirmación del
+delegado de que
+la providencia es
+correcta
+Booleano Sí No No Sí / No (debe aprobar
+antes de firmar)
+Módulo 06
+(NUEVO)
+12.
+Solicitud de
+ajuste a
+plantilla
+Flag que indica si
+delegado
+requiere cambios
+en plantilla
+Booleano No No No Sí / No (si Sí, se notifica
+a administrador)
+Módulo 06
+(NUEVO)
+13.
+Documento
+definitivo
+generado
+Documento PDF
+final que se
+generará para
+firma (idéntico a
+vista previa
+aprobada)
+Document
+o PDF
+Sí No No PDF listo para firma
+electrónica
+Módulo 06
+(NUEVO)
+
+-- 15 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 16 de 30
+No
+.
+Campo Descripción Tipo de
+Campo
+¿Es
+Obligatori
+o?
+¿Es Lista
+Desplegabl
+e?
+¿Se
+muestra
+en
+notificació
+n?
+Valores/Descripción Origen
+14.
+Delegado
+que firma
+Nombre
+completo del
+delegado
+departamental
+que firma
+electrónicamente
+Texto Sí No No Identificado por
+credencial digital
+Módulo 06
+(NUEVO)
+15.
+Certificado
+digital del
+delegado
+Certificado de
+firma electrónica
+avanzada del
+delegado
+Binario Sí No No Certificado PKI/digital
+válido y vigente
+Módulo 06
+(NUEVO)
+16.
+PIN/Contrase
+ña de firma
+PIN o contraseña
+del delegado para
+activar firma
+electrónica
+Texto
+(encriptad
+o)
+Sí No No Ingresado por
+delegado (no se
+almacena, solo se
+verifica)
+Módulo 06
+(NUEVO)
+17.
+Fecha/Hora
+de firma
+electrónica
+Timestamp
+exacto del
+momento en que
+se ejecutó la
+firma
+Fecha/
+Hora
+Sí No No dd/mm/yyyy hh:mm:ss
+(capturado por
+sistema de firma)
+Módulo 06
+(NUEVO)
+18.
+Algoritmo de
+firma
+utilizado
+Especificación del
+algoritmo
+criptográfico
+usado para firmar
+Texto Sí No No RSA-2048, RSA-4096,
+ECDSA, etc.
+Módulo 06
+(NUEVO)
+19.
+Hash/Huella
+digital del
+documento
+Valor hash único
+del documento
+firmado para
+verificación de
+integridad
+Texto Sí No No SHA-256 o algoritmo
+equivalente
+Módulo 06
+(NUEVO)
+20.
+Sello de
+tiempo
+Constancia de
+fecha/hora de
+tercero confiable
+que valida
+momento de
+firma
+Texto Sí No No Proporcionado por
+Autoridad Certificante
+o TSA
+Módulo 06
+(NUEVO)
+21.
+Documento
+firmado
+generado
+Archivo PDF con
+firma digital
+incorporada y
+sellado
+Document
+o PDF
+Sí No Sí PDF con firma
+electrónica avanzada
+incrustada
+Módulo 06
+(NUEVO)
+22.
+Validez de
+firma
+Confirmación de
+que la firma
+electrónica es
+válida y
+verificable
+Booleano Sí No No Sí / No (validado
+automáticamente por
+sistema)
+Módulo 06
+(NUEVO)
+23.
+Certificado
+de firma
+(constancia)
+Documento que
+certifica que
+firma electrónica
+fue ejecutada
+correctamente
+Document
+o
+Sí No Sí Constancia de sellado
+digital generada
+automáticamente
+Módulo 06
+(NUEVO)
+24.
+Documento
+inmodificable
+Flag que indica
+que el
+documento no
+puede ser
+alterado post-
+firma
+Booleano Sí No No Sí / No (siempre Sí
+después de firma)
+Módulo 06
+(NUEVO)
+25.
+Metadata de
+documento
+firmado
+Información
+técnica
+incrustada en
+PDF (autor,
+fecha,
+certificante, etc.)
+Texto Sí No No Metadatos
+automáticos (autor:
+[delegado], fecha:
+[timestamp],
+certificante: [CA])
+Módulo 06
+(NUEVO)
+26.
+Número de
+folios en
+providencia
+Cantidad de
+páginas que
+Numérico Sí No Sí 1 - N folios Módulo 06
+(NUEVO)
+
+-- 16 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 17 de 30
+No
+.
+Campo Descripción Tipo de
+Campo
+¿Es
+Obligatori
+o?
+¿Es Lista
+Desplegabl
+e?
+¿Se
+muestra
+en
+notificació
+n?
+Valores/Descripción Origen
+contiene la
+providencia
+27.
+Código QR
+de
+autenticidad
+Código QR que
+permite verificar
+autenticidad de
+providencia
+Archivo
+binario
+Sí No Sí Código QR generado e
+incrustado en PDF
+Módulo 06
+(NUEVO)
+28.
+Registro de
+firma en
+auditoría
+Entrada en log de
+auditoría del
+sistema con
+todos los detalles
+de la firma
+Texto Sí No No Registro automático
+no modificable
+Módulo 06
+(NUEVO)
+29.
+Estado post-
+firma
+Cambio de
+estado del
+expediente
+después de firma
+Lista Sí Sí No Providencia firmada -
+Listo para traslado
+Módulo 06
+(NUEVO)
+30.
+Copia de
+providencia
+para
+expediente
+Copia del
+documento
+firmado se
+almacena en
+expediente
+digital
+Document
+o
+Sí No No PDF firmado
+resguardado en
+expediente
+Módulo 06
+(NUEVO)
+31.
+Notificación
+de firma
+completada
+Confirmación de
+que firma fue
+ejecutada
+exitosamente
+Booleano Sí No No Sí / No (notificado al
+delegado)
+Módulo 06
+(NUEVO)
+32.
+Posibilidad
+de reintento
+de firma
+Flag que indica si
+hay opción de
+reintentar firma
+en caso de fallo
+Booleano No No No Sí / No (solo si falló
+intento anterior)
+Módulo 06
+(NUEVO)
+33.
+Motivo de
+fallo de firma
+Si firma falla,
+registra razón del
+fallo
+Texto No No No Certificado vencido,
+PIN incorrecto,
+Sistema no disponible,
+Error de conexión
+Módulo 06
+(NUEVO)
+4.1.4.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1. Providencia de
+traslado
+Documento generado
+automáticamente por
+el sistema una vez
+aprobada la validación.
+Documento
+(generado por
+el sistema)
+Sí No
+Se produce solo
+cuando el resultado
+de la validación es
+"Aprobado".
+2.
+Vista previa de
+providencia
+Documento PDF
+mostrado al delegado
+antes de firmar para su
+revisión y validación
+final. Debe ser idéntico
+al documento que se
+firmará.
+Documento
+PDF
+Sí No PDF visual completo
+del contenido de la
+providencia. Permite
+identificar errores
+antes de firma
+electrónica.
+3.
+Documento
+definitivo firmado
+Archivo PDF con firma
+electrónica avanzada
+incorporada, sellado
+digitalmente y con
+timestamp de
+autoridad certificante.
+Documento
+PDF (firmado
+digitalmente)
+Sí No PDF con firma
+electrónica
+incrustada, hash de
+integridad,
+metadatos de firma,
+código QR de
+autenticidad.
+4.
+Expediente
+digitalizado
+actualizado
+Expediente completo
+con la nueva
+providencia de
+elevación firmada
+Expediente
+digital
+Sí No Contiene todas las
+fases previas más la
+providencia de
+elevación firmada
+
+-- 17 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 18 de 30
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+electrónicamente
+incorporada, listo para
+traslado a Secretaría
+General.
+como nuevo
+documento. Foliado
+secuencialmente.
+4.1.4.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1.
+Generación automática de
+providencia
+Sistema genera automáticamente documento
+de providencia de elevación basado en plantilla
+configurable, incorporando datos del
+expediente sin intervención manual
+Automatización completa, reduce errores
+manuales, acelera proceso
+2.
+Plantilla configurable de
+providencia
+Administrador del sistema puede crear, editar
+y mantener plantillas de providencia sin
+requerir desarrollo de código. Incluye campos
+dinámicos que se completan automáticamente
+Flexibilidad para cambios normativos o
+administrativos sin costo de desarrollo
+3.
+Vista previa del documento
+antes de firma
+Sistema muestra al delegado una visualización
+completa en PDF del documento que será
+firmado, permitiendo validar contenido,
+formato y datos
+Validación visual antes de firma irreversible,
+evita firmar documentos con errores
+4.
+Validación de vista previa por
+delegado
+Delegado debe explícitamente aprobar o
+rechazar la vista previa antes de proceder a
+firma electrónica
+Control de calidad, asegura que delegado revise
+completamente el documento
+5.
+Captura de credencial digital
+del delegado
+Sistema requiere que delegado ingrese sus
+credenciales digitales (PIN/contraseña) para
+activar firma electrónica
+Autenticación segura, no repudio de firma
+6.
+Sellado de tiempo con
+autoridad certificante
+Sistema obtiene sello de tiempo de Autoridad
+Certificante o Servicio de Timestamp confiable
+en el momento exacto de firma
+Prueba temporal irrefutable, compliance
+normativo
+7. Incrustación de firma en PDF Sistema incorpora firma digital directamente
+en archivo PDF, no como documento separado
+Portabilidad, el documento lleva su propia firma
+8.
+Registro automático en
+auditoría
+Sistema crea entrada irrevocable en log de
+auditoría con todos los detalles de firma
+(quién, cuándo, qué, algoritmo, certificante)
+Trazabilidad completa, no repudio,
+cumplimiento auditoría
+9.
+Validación automática de firma Sistema verifica que firma electrónica fue
+ejecutada correctamente antes de dar por
+completado el proceso
+Garantía de que firma es válida y verificable
+10.
+Constancia de firma
+automática
+Sistema genera automáticamente documento
+de constancia que certifica que firma fue
+ejecutada exitosamente
+Comprobante para expediente, puede
+solicitarse en validaciones futuras
+11.
+Bloqueo de documento post-
+firma
+Una vez firmado, documento queda
+inmodificable en el sistema (no puede ser
+editado ni eliminado)
+Integridad permanente, cumplimiento legal,
+seguridad
+12.
+Almacenamiento seguro en
+expediente
+Documento firmado se almacena en
+expediente digital con protocolo de seguridad
+y respaldo
+Preservación a largo plazo, disponibilidad
+garantizada
+13. Notificación de firma
+completada
+Sistema envía notificación automática al
+delegado confirmando que firma fue exitosa
+Confirmación inmediata, cierre de tarea
+14.
+Manejo de fallos de firma Si firma falla (certificado vencido, PIN
+incorrecto, conexión perdida), sistema registra
+motivo y permite reintento
+Recuperación ante fallos, no pierde información
+15.
+Cambio automático de estado Una vez completada firma, sistema actualiza
+estado del expediente a "Providencia firmada -
+Listo para traslado"
+Visibilidad del progreso, dispara siguiente fase
+16.
+Generación de número de
+foliación
+Sistema asigna automáticamente números de
+folio a la providencia dentro de la secuencia del
+expediente
+Organización, identificación única de páginas
+17.
+Copia de seguridad de
+documento firmado
+Sistema crea automáticamente copia de
+respaldo del documento firmado en
+almacenamiento seguro
+Recuperación ante desastres, cumplimiento
+RTO/RPO
+
+-- 18 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 19 de 30
+4.1.5. TRASLADO A SECRETARÍA GENERAL
+El delegado remite mediante providencia a la Secretaría General del Ministerio de Trabajo y Previsión
+Social. El sistema prepara automáticamente un paquete digital completo que contiene: el expediente
+administrativo íntegro con todas las fases (recepción, inspección, verificación, sanción, notificación), los
+documentos específicos del recurso de revocatoria (memorial y anexos), y la providencia de traslado
+firmada electrónicamente. El sistema registra fecha, hora y usuario responsable del traslado. El estado del
+expediente cambia a "Trasladado a Secretaría General". El paquete digital se envía a Secretaría General,
+donde reciben la misma vista que tiene el delegado de IGT, permitiéndoles acceder a toda la información
+del caso de manera integrada en formato de lectura.
+4.1.5.1. CAMPOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+1. Número de
+adjudicación
+Identificador único del
+expediente que se
+traslada.
+Texto Sí No Formato: R-0101-XXXXX-AÑO.
+Se hereda del expediente.
+2.
+Número de
+resolución de
+sanción
+Resolución impugnada
+que forma parte del
+expediente trasladado.
+Texto Sí No
+Formato: RI1-R-0101-XXXXX-
+AÑO CORRELATIVO XXXXX-
+AÑO. Se hereda del
+expediente.
+3. Nombre de la
+empresa
+Persona individual o
+jurídica cuyo recurso se
+eleva.
+Texto Sí No
+Nombre completo o razón
+social. Se hereda del
+expediente.
+4.
+Número de
+providencia de
+elevación
+Identificador de la
+providencia que
+respalda el traslado.
+Texto Sí No Se hereda de la fase de
+revisión del recurso.
+5.
+Delegado
+responsable del
+traslado
+Servidor de la IGT que
+aprueba y ejecuta el
+traslado.
+Selección Sí Sí Catálogo de delegados
+departamentales.
+6.
+Confirmación de
+integridad del
+paquete digital
+Verificación de que el
+paquete contiene el
+expediente íntegro, los
+documentos del
+recurso y la providencia
+firmada.
+Selección
+(validación
+automática)
+Sí Sí Completo / Incompleto.
+7. Fecha y hora del
+traslado
+Momento en que se
+ejecuta el traslado a
+Secretaría General.
+Fecha y hora
+(captura
+automática)
+Sí No Registrada automáticamente
+por el sistema.
+8. Destino del
+traslado
+Dependencia a la que se
+envía el paquete digital.
+Selección
+(predefinido) Sí No Secretaría General – Central.
+9. Constancia de
+traslado
+Comprobante que
+acredita el envío del
+paquete digital.
+Documento
+(generado por
+el sistema)
+Sí No
+Registra adjudicación, fecha,
+hora, usuario responsable y
+destino.
+10. Estado del
+expediente
+Situación procesal del
+expediente tras el
+traslado.
+Selección
+(actualización
+automática)
+Sí No Se actualiza a: "Trasladado a
+Secretaría General".
+4.1.5.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1. Expediente
+administrativo
+Conjunto completo del
+expediente con todas
+sus fases: recepción,
+inspección,
+verificación, sanción y
+notificación.
+Documento
+(paquete digital
+del expediente)
+Sí No
+Se integra
+automáticamente
+con todas las fases
+previas del
+procedimiento.
+
+-- 19 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 20 de 30
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+2.
+Memorial de
+recurso de
+revocatoria
+Escrito presentado por
+el recurrente que
+motiva la elevación del
+expediente.
+Documento (PDF
+adjunto) Sí No
+Se hereda de la fase
+de ingreso del
+recurso.
+3. Anexos del recurso
+Documentos de
+respaldo que el
+recurrente adjuntó al
+memorial.
+Documento (PDF
+adjunto) No No
+Se heredan de la
+fase de ingreso del
+recurso.
+4. Providencia de
+traslado
+Documento que
+respalda y formaliza el
+traslado del
+expediente a
+Secretaría General.
+Documento
+(firmado
+electrónicamente)
+Sí No
+Generado y firmado
+en la fase de
+revisión del recurso.
+5. Constancia de
+traslado
+Comprobante que
+acredita el envío del
+paquete digital a
+Secretaría General.
+Documento
+(generado por el
+sistema)
+Sí No
+Registra
+adjudicación, fecha,
+hora, usuario
+responsable y
+destino.
+EXPEDIENTE ADMINISTRATIVO ÍNTEGRO
+NO. DOCUMENTO FASE DE ORIGEN
+1. Documentos de recepción del caso Recepción
+2. Acta de inspección y documentos anexos Inspección
+3. Acta de verificación y documentos anexos Verificación
+4. Resolución de sanción Sanción
+5. Cédula de notificación Notificación de la sanción
+6. Constancia de notificación con firma digital Notificación de la sanción
+7. Constancia de envío electrónico (correo) Notificación de la sanción
+8. Memorial de recurso de revocatoria Ingreso del recurso
+9. Anexos del recurso Ingreso del recurso
+10. Providencia de traslado Revisión del ingreso del recurso
+11. Constancia de traslado a Secretaría General Traslado a Secretaría General
+4.1.5.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1. Aprobación del traslado Permite al delegado departamental trasladar el
+expediente a Secretaría General.
+Constituye el punto de control que formaliza el
+envío del caso a la Central.
+2. Integración automática del
+paquete digital
+Reúne automáticamente el expediente
+administrativo íntegro, los documentos del
+recurso (memorial y anexos) y la providencia
+de traslado firmada.
+Asegura que el caso se envíe completo y evita
+omisiones de documentos en el traslado.
+3. Vista previa del paquete
+digital
+Despliega al delegado una pantalla de
+confirmación con todo el contenido a enviar
+antes de ejecutar el traslado definitivo.
+Permite verificar el paquete antes del envío y
+evita traslados con contenido incorrecto o
+incompleto.
+4. Validación de integridad del
+paquete
+Verifica que el paquete digital contenga todas
+las fases y documentos requeridos antes de
+ejecutar el traslado.
+Previene el envío de expedientes incompletos y
+garantiza la calidad de la información
+trasladada.
+5. Registro de datos del traslado Almacena automáticamente la fecha, hora y el
+usuario responsable que ejecuta el traslado.
+Garantiza la trazabilidad y deja constancia de
+quién y cuándo se realizó la elevación.
+6. Generación automática de la
+constancia de traslado
+Produce el comprobante que acredita el envío
+del paquete digital a Secretaría General.
+Estandariza el respaldo del traslado y deja
+evidencia documental de la elevación.
+7. Envío del paquete digital a
+Secretaría General
+Remite el paquete completo a Secretaría
+General de forma electrónica.
+Agiliza la elevación, elimina el traslado físico de
+expedientes y reduce tiempos.
+8. Acceso de Secretaría General
+al expediente completo
+Habilita a Secretaría General la consulta de la
+vista íntegra del expediente digital, la misma
+de la que dispone el delegado de IGT.
+Garantiza que la Secretaria General cuente con
+el contexto completo del caso, en condiciones
+de información equivalentes a las del delegado.
+9. Previo de devolución de
+Secretaría General
+Permite a Secretaría General devolver el
+expediente a la IGT con observaciones cuando
+detecta que falta o debe subsanarse algo.
+Equivale, al rechazo con observaciones al
+delegado departamental; asegura que solo
+avancen expedientes completos y correctos.
+
+-- 20 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 21 de 30
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+10.
+Notificación del previo a la
+Delegación Departamental de
+la IGT
+Avisa automáticamente a la IGT cuando
+Secretaría General emite un previo de
+devolución.
+Cierra el ciclo de comunicación y agiliza la
+subsanación por parte de la IGT.
+11. Actualización automática del
+estado del expediente
+Cambia el estado del expediente según el
+resultado del traslado y de la recepción en
+Secretaría General.
+Mantiene informado al personal sobre la
+situación procesal del caso.
+12.
+Conteo de días en Secretaría
+General
+Muestra de forma visible los días transcurridos
+desde que el expediente fue trasladado a
+Secretaría General.
+Permite dar seguimiento al tiempo que el
+expediente permanece en la Secretaria General
+y detectar casos detenidos o con demora.
+13. Conteo de días del previo de
+devolución
+Muestra los días transcurridos desde que
+Secretaría General emitió el previo, mientras la
+IGT subsana las observaciones.
+Permite dar seguimiento a la atención de las
+devoluciones; el conteo es informativo, sin
+plazo formal de vencimiento por ahora.
+4.1.6. RESOLUCIÓN DEL RECURSO EN SECRETARÍA GENERAL
+Secretaría General del Ministerio de Trabajo y Previsión Social, recibe el expediente completo y analiza el
+recurso de revocatoria interpuesto. Evaluando los argumentos presentados, la autoridad resuelve el
+recurso con una de dos posibilidades: "Con lugar" (acoge el recurso, revocando la sanción), "Con lugar
+parcialmente" (modifica la sanción) o "Sin lugar" (rechaza el recurso, confirmando la sanción). Genera el
+documento oficial de resolución y lo firma. Simultáneamente, genera un documento de notificación de la
+resolución. Secretaría General asigna a un notificador (a través de la aplicación móvil genérica de
+notificaciones) para que entregue a la sancionada copia de la resolución.
+4.1.6.1. CAMPOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+1. Número de
+adjudicación
+Identificador único del
+expediente cuyo
+recurso se resuelve.
+Texto Sí No Se hereda del expediente.
+2.
+Número de
+resolución de
+sanción
+Resolución impugnada
+que se confirma o
+revoca.
+Texto Sí No Se hereda del expediente.
+3. Nombre de la
+empresa
+Persona individual o
+jurídica cuyo recurso se
+resuelve.
+Texto Sí No
+Nombre completo o razón
+social. Se hereda del
+expediente.
+4. Autoridad que
+resuelve
+Funcionario del
+Despacho Ministerial
+que emite la resolución
+del recurso.
+Selección Sí Sí
+Ministro/a de Trabajo y
+Previsión Social (la
+tramitación se realiza por
+Secretaría General).
+5. Sentido de la
+resolución
+Decisión sobre el
+recurso de revocatoria. Selección Sí Sí
+Con lugar (revoca la
+resolución de sanción) / Sin
+lugar (confirma la sanción y
+habilita su ejecución).
+6. Fundamento de la
+resolución
+Argumentos y
+considerandos que
+sustentan la decisión.
+Texto (área de
+texto) Sí No
+Análisis de los argumentos del
+recurrente y motivación de la
+decisión.
+7.
+Número de la
+resolución del
+recurso
+Correlativo propio de la
+resolución que decide la
+revocatoria.
+Texto
+(correlativo) Sí No
+Formato: NÚMERO-AÑO (por
+ejemplo, 221-2026). Distinto
+del número de la resolución
+de sanción.
+8. Fecha de la
+resolución
+Fecha en que se emite
+la resolución del
+recurso.
+Fecha Sí No Formato: DD/MM/AAAA.
+9. Firma de la
+resolución
+Firma electrónica de la
+autoridad que resuelve. Firma digital Sí No Acredita la validez de la
+resolución emitida.
+
+-- 21 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 22 de 30
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+10.
+Resolución del
+recurso de
+revocatoria con
+lugar
+Identificación de la
+resolución que declara
+con lugar el recurso de
+revocatoria.
+Texto
+No
+(obligatorio
+solo si es "con
+lugar")
+No
+Se registra el número y fecha
+de la resolución de sanción
+revocada.
+11. Habilitación de
+ejecución
+Al resolverse sin lugar el
+recurso de revocatoria
+y cause estado en sede
+administrativa o
+firmeza en sede judicial
+queda habilitado para la
+fase de ejecución como
+título ejecutivo.
+Selección
+(automático)
+No (aplica solo
+si es "sin
+lugar")
+Sí
+Sí, habilitado para ejecución /
+No aplica. Fundamento:
+artículos 417 y 426 del Código
+de Trabajo.
+12. Notificador
+asignado
+Servidor designado
+para entregar la copia
+de la resolución del
+recurso de revocatoria
+al sancionado.
+Selección Sí Sí
+Catálogo de notificadores
+(aplicación móvil genérica de
+notificaciones).
+13. Fecha y hora de la
+resolución
+Momento en que se
+registra la emisión de la
+resolución.
+Fecha y hora
+(captura
+automática)
+Sí No Registrada automáticamente
+por el sistema.
+14. Estado del
+expediente
+Situación procesal del
+expediente tras la
+resolución.
+Selección
+(actualización
+automática)
+Sí No "Recurso resuelto con lugar" /
+"Recurso resuelto sin lugar".
+4.1.6.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1.
+Expediente
+administrativo
+íntegro
+Conjunto completo del
+expediente con todas
+sus fases, recibido desde
+la IGT, que la autoridad
+analiza para resolver.
+Documento
+(paquete digital
+del expediente)
+Sí No
+Se hereda del
+traslado a
+Secretaría General.
+2.
+Memorial de
+recurso de
+revocatoria
+Escrito del recurrente
+cuyos argumentos son
+evaluados por la
+autoridad.
+Documento (PDF
+adjunto) Sí No
+Se hereda de la fase
+de ingreso del
+recurso.
+3. Anexos del
+recurso
+Documentos de respaldo
+que el recurrente
+adjuntó al memorial.
+Documento (PDF
+adjunto) No No
+Se heredan de la
+fase de ingreso del
+recurso.
+4.
+Resolución del
+recurso de
+revocatoria
+Documento oficial que
+resuelve el recurso, ya
+sea con lugar o sin lugar,
+firmado por la autoridad.
+Documento
+(generado y
+firmado
+electrónicamente)
+Sí No
+Correlativo
+NÚMERO-AÑO.
+Indica el sentido de
+la decisión y su
+fundamento.
+5.
+Documento de
+notificación de la
+resolución
+La secretaría general
+realiza la notificación
+solamente en los
+expedientes
+provenientes de la
+delegación de
+Guatemala, en el interior
+realiza la notificación los
+delegados
+departamentales de la
+IGT.
+Documento
+(generado por el
+sistema)
+Sí No
+Se genera
+simultáneamente a
+la resolución.
+
+-- 22 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 23 de 30
+4.1.6.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1. Recepción del expediente en
+Secretaría General
+Recibe el paquete digital completo trasladado
+desde la IGT y lo incorpora a la bandeja de la
+autoridad.
+Permite que la Secretaría General del MINTRAB
+acceda al caso de forma ordenada para su
+análisis y resolución.
+2.
+Acceso al expediente
+completo según el rol
+interviniente
+Habilita la consulta de la vista íntegra del
+expediente digital, con todas sus fases,
+documentos y constancias.
+Garantiza que la autoridad cuente con el
+contexto completo del caso para resolver con
+fundamento.
+3. Análisis del recurso de
+revocatoria
+Permite revisar el memorial, los anexos y los
+argumentos presentados por el recurrente.
+Brinda a la autoridad los elementos necesarios
+para evaluar la procedencia del recurso.
+4. Registro del sentido de la
+resolución
+Permite seleccionar la decisión sobre el
+recurso: con lugar o sin lugar.
+Define el resultado del trámite y determina las
+acciones posteriores del expediente.
+5. Generación de la resolución
+del recurso
+Produce el documento oficial de la resolución
+con su fundamento y correlativo propio.
+Estandariza la emisión del documento y asegura
+su correcta identificación.
+6. Firma electrónica de la
+resolución
+Permite a la autoridad firmar electrónicamente
+la resolución emitida.
+Acredita la validez del documento y formaliza la
+decisión adoptada.
+7. Vinculación de la resolución
+de sanción revocada
+Cuando el recurso es declarado con lugar,
+identifica y deja sin efecto la resolución de
+sanción correspondiente.
+Asegura la trazabilidad del efecto de la decisión
+sobre la sanción impugnada.
+8. Habilitación de la ejecución
+Cuando el recurso es declarado sin lugar,
+marca el expediente como habilitado para la
+fase de ejecución como título ejecutivo o abre
+la posibilidad del Proceso Contencioso
+Administrativo promovido por el sancionado
+ante los órganos jurisdiccionales
+Enlaza automáticamente con la siguiente etapa
+del proceso conforme a la normativa aplicable.
+9. Generación del documento de
+notificación de la resolución
+Produce simultáneamente el documento para
+notificar la resolución al sancionado.
+Agiliza el trámite al preparar de inmediato la
+notificación de la decisión.
+10. Asignación de notificador
+Permite designar al notificador que entregará
+la copia de la resolución al sancionado, a través
+de la aplicación móvil genérica de
+notificaciones.
+Organiza la diligencia de notificación y da
+continuidad al proceso.
+11. Conteo de días en Secretaría
+General
+Muestra los días transcurridos desde la
+recepción del expediente hasta la emisión de la
+resolución.
+Permite dar seguimiento al tiempo de atención
+del recurso en la Secretaria General.
+12. Registro de trazabilidad de la
+resolución
+Almacena la autoridad que resuelve, el sentido,
+la fecha, la hora y la firma de la resolución.
+Garantiza el respaldo y la trazabilidad de la
+decisión dentro del expediente digital.
+13. Actualización automática del
+estado del expediente
+Cambia el estado del expediente según el
+sentido de la resolución.
+Mantiene informado al personal sobre la
+situación procesal y habilita la siguiente etapa.
+4.1.7. Notificación de la resolución del recurso
+El notificador recibe la tarea en su aplicación móvil Android y se traslada al domicilio o centro de trabajo
+del sancionado. Entrega copia de la resolución. La persona firma digitalmente en la aplicación,
+registrándose automáticamente la fecha, hora y geolocalización del acto. Este es un evento crítico del
+sistema: desde el momento que la resolución es notificada, el estado del expediente cambia a "Resolución
+notificada". El sistema analiza automáticamente el contenido de la resolución: Si es "Con lugar", el recurso
+fue acogido, se revoca la sanción y el expediente se archiva o sigue otro trámite administrativo. Si es "Sin
+lugar", el recurso fue rechazado confirmando la sanción; con lugar parcialmente se modifica la resolución
+de sanción. En este caso, el sistema posibilita el proceso contencioso administrativo, Juicio ejecutivo,
+solicitud de exoneración de 50% de multa , recurso de revocatoria, Se crea una tarea automática en la
+bandeja del delegado de IGT e inicia el nuevo plazo para el procedimiento correspondiente.
+
+-- 23 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 24 de 30
+4.1.7.1. CAMPOS NECESARIOS EN EL PROCESO
+No
+.
+Campo Descripción Tipo de
+Campo
+¿Es
+Obligatori
+o?
+¿Es Lista
+Desplegabl
+e?
+¿Se
+muestra
+en
+notificació
+n?
+Valores/Descripción Origen
+1.
+Número de
+resolución
+del recurso
+Identificador
+único de la
+resolución
+emitida por
+Secretaría
+General (con
+lugar o sin lugar
+con lugar
+parcialmente)
+Texto Sí No Sí Formato generado por
+Secretaría General
+Secretaría
+General
+(NUEVO)
+2.
+Código de
+adjudicación
+Identificador
+único del
+expediente
+administrativo
+Texto Sí No Sí Formato: R-XXXX-
+XXXXX-XXXX
+Fase Sanción
+(heredado)
+3.
+Tipo de
+resolución
+Resultado del
+recurso de
+revocatoria
+resuelto por
+Secretaría
+General
+Lista Sí Sí Sí Con lugar, Sin lugar,
+con lugar parcialmente
+Secretaría
+General
+(NUEVO)
+4.
+Fecha de
+emisión de
+resolución
+Fecha en que
+Secretaría
+General emite la
+resolución
+Fecha Sí No Sí dd/mm/yyyy Secretaría
+General
+(heredado)
+5.
+Nombre de
+empresa/per
+sona a
+notificar
+Razón social o
+nombre
+completo del
+sancionado
+Texto Sí No Sí Texto libre
+Fase
+Recepción
+(heredado)
+6. Departament
+o
+Ubicación
+geográfica del
+sitio a notificar
+Lista Sí Sí Sí Catalogo
+Fase
+Inspección
+(heredado)
+7. Municipio
+Municipio donde
+se realiza la
+notificación
+Texto Sí No Sí Catalogo
+Fase
+Inspección
+(heredado)
+8. Dirección
+completa
+Domicilio o
+centro de trabajo
+donde se entrega
+la resolución
+Texto
+largo Sí No Sí
+Avenida, calle,
+número, oficina, zona,
+municipio,
+departamento
+Fase
+Inspección
+(heredado)
+9. Notificador
+Nombre
+completo del
+servidor público
+que realiza la
+notificación
+(asignado por
+Secretaría
+General)
+Texto Sí No Sí
+Texto libre - del
+catálogo de
+notificadores
+Secretaría
+General
+(NUEVO)
+10. Fecha de
+notificación
+Fecha en que se
+realiza la
+notificación de la
+resolución
+Fecha Sí No Sí
+dd/mm/yyyy
+(capturado
+automáticamente por
+App)
+Módulo 06
+(NUEVO)
+11. Hora de
+notificación
+Hora exacta de la
+entrega de la
+resolución
+Hora Sí No Sí
+hh:mm (formato 24
+horas - capturado
+automáticamente)
+Módulo 06
+(NUEVO)
+12.
+Geolocalizaci
+ón de
+notificación
+Coordenadas GPS
+exactas donde se
+realizó la
+notificación
+Texto Sí No No Latitud, Longitud
+(capturado
+automáticamente por
+App - GPS)
+Módulo 06
+(NUEVO)
+13.
+Nombre de
+quien recibe
+la
+notificación
+Nombre
+completo de la
+persona que
+efectivamente
+recibió
+Texto Sí No Sí Texto libre Módulo 06
+(NUEVO)
+
+-- 24 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 25 de 30
+No
+.
+Campo Descripción Tipo de
+Campo
+¿Es
+Obligatori
+o?
+¿Es Lista
+Desplegabl
+e?
+¿Se
+muestra
+en
+notificació
+n?
+Valores/Descripción Origen
+14. DPI de quien
+recibe
+Identificación de
+la persona que
+recibió y firma
+Texto No No No Formato: XXXX-XXXXX-
+XXXX
+Módulo 06
+(NUEVO)
+15.
+Cargo/relació
+n de quien
+recibe
+Especifica
+relación con el
+sancionado
+Lista Sí Sí No
+Propietario/Represent
+ante Legal,
+Administrador,
+Gerente General,
+Contador,
+Recepcionista,
+Trabajador, Otro
+Módulo 06
+(NUEVO)
+16. Notificación
+exitosa
+Indica si la
+notificación se
+realizó
+correctamente
+Booleano Sí No No
+Sí / No (seleccionado
+por notificador en
+App)
+Módulo 06
+(NUEVO)
+17. Motivo de no
+notificación
+Razón por la cual
+no se pudo
+notificar
+Lista No Sí Sí
+Dirección Inexacta, No
+existe la Dirección,
+Persona a Notificar
+Falleció, Lugar
+Desocupado, Persona
+fuera del país, Datos
+no concuerdan
+Módulo 06
+(NUEVO)
+18.
+Observacion
+es del
+notificador
+Detalles
+adicionales o
+circunstancias
+especiales
+Texto
+largo No No Sí
+Texto libre (ej: Entrega
+a tercero, Persona
+requirió explicación,
+etc.)
+Módulo 06
+(NUEVO)
+19.
+PDF de
+notificación
+generado
+Documento PDF
+generado
+automáticamente
+con todos los
+datos de
+notificación
+Document
+o Sí No Sí (se
+imprime)
+PDF con formato de
+cédula de notificación
+Módulo 06
+(NUEVO)
+20.
+Estado
+expediente
+actualizado
+Nuevo estado del
+expediente
+después de
+notificación
+Lista Sí Sí No
+Resolución notificada -
+Con lugar (Archivo),
+Resolución notificada -
+Sin lugar (En trámite
+Contencioso) con
+lugar parcialmente
+Módulo 06
+(NUEVO)
+4.1.7.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1.
+Resolución del
+recurso emitida por
+Secretaría General
+Documento oficial que
+contiene la decisión de
+Secretaría General (con
+lugar, con lugar
+parcialmente o sin
+lugar) sobre el recurso
+de revocatoria
+interpuesto
+Documento
+PDF Sí No
+Firmado por
+autoridad
+competente, con
+número y fecha de
+resolución
+2.
+Cédula de
+notificación de la
+resolución
+Documento que será
+entregado al
+sancionado con copia
+de la resolución y datos
+de notificación
+Documento
+PDF Sí No
+Generado
+automáticamente
+con formato de
+cédula legal,
+contiene número de
+resolución,
+adjudicación,
+nombre sancionado,
+dirección, tipo de
+resolución
+
+-- 25 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 26 de 30
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+3.
+Expediente
+administrativo
+completo
+Conjunto integrado de
+todos los documentos
+de fases previas
+(recepción, inspección,
+verificación, sanción,
+notificación inicial,
+recurso de revocatoria,
+providencia, traslado)
+Expediente
+digital Sí No
+Expediente digital
+actualizado con
+foliación completa,
+disponible en
+sistema para
+consulta del
+notificador
+4.
+Constancia de
+notificación de la
+resolución
+Documento PDF
+generado
+automáticamente que
+acredita la entrega de
+la resolución al
+sancionado, con firma
+digital, fecha, hora,
+geolocalización
+Documento
+PDF Sí No
+PDF generado
+automáticamente
+con: nombre de
+quien recibe, cargo,
+fecha/hora,
+geolocalización,
+firma digital
+capturada, número
+de seguimiento/QR
+5.
+PDF de notificación
+para impresora
+térmica
+Documento PDF
+optimizado para
+impresión en
+impresora térmica
+portátil, contiene
+todos los datos de
+notificación en formato
+comprimido
+Documento
+PDF Sí No
+PDF generado
+automáticamente
+desde App Android,
+con código QR de
+seguimiento,
+número de
+resolución,
+adjudicación,
+nombre sancionado
+6.
+Histórico de
+intentos de
+notificación
+Documento que
+registra todos los
+intentos de
+notificación realizados
+(si hubo más de uno),
+con fechas, horas,
+motivos de no exitosos
+Documento de
+auditoría No No
+Generado
+automáticamente
+por sistema si hubo
+reintentos,
+contiene: intento
+No., fecha/hora,
+motivo,
+observaciones
+7.
+Resolución del
+recurso emitida por
+Secretaría General
+Documento oficial que
+contiene la decisión de
+Secretaría General (con
+lugar, con lugar
+parcialmente o sin
+lugar) sobre el recurso
+de revocatoria
+interpuesto
+Documento
+PDF Sí No
+Firmado por
+autoridad
+competente de
+Secretaría General,
+con número y fecha
+de resolución
+4.1.7.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1. Recepción de resolución desde
+Secretaría General
+Sistema recibe la resolución emitida por
+Secretaría General (con lugar o sin lugar) con
+todos sus datos e integra al expediente
+Entrada de dato crítico que dispara notificación,
+validación automática de datos
+2. Asignación de tarea de
+notificación a notificador
+Sistema asigna automáticamente la
+notificación de la resolución a notificador
+disponible (manual o equitativa)
+Distribución de carga de trabajo,
+automatización de derivación
+3. Notificación al notificador de
+nueva tarea
+Sistema notifica al notificador (email, SMS,
+notificación en App) que tiene nueva tarea de
+notificación asignada
+Alertas inmediatas, notificador sabe que debe
+actuar
+4. Descarga de expediente en
+App Android
+Notificador descarga en su dispositivo móvil el
+expediente completo con resolución para
+consulta offline
+Disponibilidad sin conexión, acceso rápido a
+información
+5. Pre-carga de datos en App
+App pre-carga automáticamente todos los
+datos (número resolución, tipo resolución,
+nombre, dirección, geolocalización esperada)
+Minimiza ingreso manual, reduce errores
+
+-- 26 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 27 de 30
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+6. Validación de geolocalización
+antes de notificar
+Sistema valida que notificador esté en
+ubicación correcta (±50 metros) antes de
+permitir capturar firma
+Garantiza que notificación se realiza en lugar
+correcto
+7. Captura de firma digital en App Notificador captura firma del sancionado
+directamente en pantalla táctil (stylus o dedo) Prueba digital de recepción, no repudio
+8. Captura automática de fecha y
+hora exacta
+App captura automáticamente timestamp
+exacto del momento de firma desde
+dispositivo
+Auditoría temporal, cumplimiento de plazos
+9. Captura automática de
+geolocalización GPS
+App captura automáticamente coordenadas
+GPS precisas del sitio de notificación Trazabilidad geográfica, validación de entrega
+10. Captura automática de
+fotografía
+App captura automáticamente foto desde
+cámara del dispositivo como evidencia del acto Comprobante visual, auditoría fotográfica
+11. Selección de estado de
+notificación
+Notificador selecciona si notificación fue
+exitosa o no (Sí/No) Control manual de resultado
+12. Selección de motivo de no
+notificación
+Si no exitosa, notificador selecciona motivo de
+lista predefinida (dirección inexacta, persona
+fuera del país, etc.)
+Registro de causa de fallo, mejora de procesos
+13. Ingreso de observaciones
+opcionales
+Notificador puede ingresar observaciones
+sobre circunstancias especiales de la
+notificación
+Contexto adicional, auditoría narrativa
+14. Ingreso de nombre de quien
+recibe
+Notificador captura manualmente nombre de
+la persona que recibió la resolución Identificación precisa de receptor
+15. Generación automática de PDF
+de notificación
+Sistema genera automáticamente PDF con
+todos los datos de notificación para impresión
+térmica
+Documento entregable al sancionado, prueba
+de entrega
+16. Impresión en impresora
+térmica
+App permite enviar a imprimir en impresora
+térmica portátil el PDF de notificación Generación de comprobante físico portable
+17. Confirmación de entrega física Notificador confirma en App que entregó copia
+impresa al sancionado Validación de entrega material
+18. Envío de datos al servidor
+App envía automáticamente al servidor todos
+los datos capturados (firma, fotos, GPS,
+timestamps)
+Sincronización de información, resguardo en
+servidor
+19. Evento crítico: Resolución
+notificada
+Sistema registra que resolución fue notificada
+exitosamente como EVENTO CRÍTICO que
+dispara cambios en sistema
+Punto de inflexión en proceso, activador de
+automatizaciones
+20. Análisis automático de tipo de
+resolución
+Sistema analiza automáticamente si resolución
+es "Con lugar" o "Sin lugar"
+Determina qué proceso se dispara a
+continuación
+21. Cambio de estado por "Con
+lugar"
+Si resolución es "Con lugar", sistema cambia
+estado expediente a "Archivo - Recurso
+acogido"
+Cierre de proceso, archivamiento
+22.
+Disparo automático de
+Contencioso, ejecutivo,
+solicitud de exoneración por
+"Sin lugar"
+Si resolución es "Sin lugar", sistema
+automáticamente activa Módulo P-IGT-021
+(Juicio Contencioso Administrativo)
+Automatización crítica de flujo entre módulos
+23. Creación automática de tarea
+en bandeja de delegado
+Si "Sin lugar", sistema crea automáticamente
+tarea en bandeja del delegado de IGT para
+iniciación de contencioso
+Notificación inmediata de siguiente paso
+24.
+Cálculo automático de plazo
+para contencioso, ejecutivo,
+solicitud de exoneración
+Si "Sin lugar", sistema calcula
+automáticamente plazo para presentar
+demanda contenciosa (ej: 30 días hábiles
+desde notificación)
+Control automático de plazos legales
+25. Generación de constancia de
+notificación
+Sistema genera automáticamente documento
+PDF que acredita notificación de resolución Comprobante para expediente, auditoría
+26. Generación de notificación al
+delegado
+Sistema notifica automáticamente al delegado
+(si "Sin lugar") que se activó contencioso y
+tiene nueva tarea
+Alertas inmediatas, visibilidad de nuevos
+procesos
+27. Cálculo de días hábiles para
+plazo
+Sistema excluye automáticamente fines de
+semana y feriados en cálculo de plazo para
+contencioso
+Cumplimiento de requisito legal, precisión de
+plazos
+28. Almacenamiento seguro de
+datos de notificación
+Sistema resguarda de forma segura todos los
+datos, firmas, fotos y documentos en
+expediente digital
+Preservación a largo plazo, cumplimiento
+normativo
+29. Generación de reporte de
+notificación
+Sistema genera automáticamente reporte con
+detalle de notificación (quién, cuándo, dónde,
+resultado)
+Auditoría ejecutiva, seguimiento de procesos
+
+-- 27 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 28 de 30
+4.1.8. Retorno de información a IGT
+Secretaría General retorna a IGT la resolución oficial firmada, la constancia de notificación (con firma
+digital, fecha, hora y geolocalización), metadatos de la resolución (tipo: con lugar o sin lugar), fecha de
+resolución, fecha de notificación, y el estado actual del expediente. El sistema de IGT recibe esta
+información, la valida automáticamente y la vincula al expediente original mediante el código de
+adjudicación. Actualiza el expediente digital incorporando la resolución y la constancia de notificación.
+Registra en el histórico del expediente todas las fechas, acciones y resultados. Si la resolución es "Sin
+lugar" y está notificada, el sistema crea automáticamente una tarea en la bandeja del delegado para iniciar
+el Juicio Ejecutivo, o habilita la posibilidad de que el sancionado promueva el Contencioso Administrativo,
+la solicitud de exoneración del 50% de la multa.
+4.1.8.1. CAMPOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+1. Número de
+adjudicación
+Código que vincula la
+información retornada
+con el expediente
+original.
+Texto Sí No Clave de vinculación
+automática.
+2.
+Número de la
+resolución del
+recurso
+Identificador de la
+resolución que se
+retorna a la IGT.
+Texto
+(correlativo) Sí No Se hereda de la fase de
+resolución.
+3. Tipo de resolución
+Metadato que indica el
+sentido de la resolución
+retornada.
+Selección Sí Sí Con lugar / Sin lugar.
+4. Fecha de la
+resolución
+Fecha en que la
+autoridad emitió la
+resolución del recurso.
+Fecha Sí No
+Formato: DD/MM/AAAA. Se
+hereda de la fase de
+resolución.
+5.
+Fecha de
+notificación de la
+resolución
+Fecha en que se
+notificó la resolución al
+sancionado.
+Fecha Sí No
+Formato: DD/MM/AAAA. Se
+hereda de la constancia de
+notificación.
+6.
+Hora de
+notificación de la
+resolución
+Hora en que se realizó
+la notificación al
+sancionado.
+Hora Sí No Se hereda de la constancia de
+notificación.
+7. Geolocalización
+de la notificación
+Coordenadas del lugar
+donde se notificó la
+resolución.
+Geolocalización Sí No Se hereda de la constancia de
+notificación con firma digital.
+8.
+Resultado de la
+validación
+automática
+Confirmación de que la
+información retornada
+es íntegra y
+corresponde al
+expediente.
+Selección
+(validación
+automática)
+Sí Sí Validado / Con inconsistencias.
+9. Fecha y hora de
+recepción en IGT
+Momento en que el
+sistema de IGT recibe la
+información retornada.
+Fecha y hora
+(captura
+automática)
+Sí No Registrada automáticamente
+por el sistema.
+10.
+Registro en
+histórico del
+expediente
+Incorporación de
+fechas, acciones y
+resultados al historial
+del expediente.
+Registro
+(automático) Sí No
+Se actualiza automáticamente
+con la trazabilidad completa
+de la fase.
+11.
+Generación de
+tarea de Juicio
+Ejecutivo,
+Contencioso
+Administrativo,
+solicitud de
+exoneración de
+50% de la multa
+Indica si se crea la tarea
+para iniciar el
+contencioso, cuando la
+resolución es "sin
+lugar" y está notificada.
+Selección
+(automático)
+No (aplica solo
+si es "sin
+lugar" y
+notificada)
+Sí Tarea creada / No aplica.
+12. Estado del
+expediente
+Situación procesal del
+expediente tras el
+retorno de información.
+Selección
+(actualización
+automática)
+Sí No "Resolución incorporada –
+con lugar" / "Resolución
+
+-- 28 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 29 de 30
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio?
+¿Es Lista
+Desplegable? Valores/Descripción
+incorporada – sin lugar,
+pendiente de contencioso".
+4.1.8.2. DOCUMENTOS NECESARIOS EN EL PROCESO
+No. Campo Descripción Tipo de Campo ¿Es
+Obligatorio? ¿Es Lista Desplegable? Valores/Descripción
+1. Resolución oficial
+firmada
+Documento de la
+resolución del recurso,
+con firma electrónica
+de la autoridad, que se
+retorna a la IGT.
+Documento
+(firmado
+electrónicamente)
+Sí No
+Se hereda de la fase
+de resolución.
+Indica el sentido:
+con lugar o sin
+lugar.
+2.
+Constancia de
+notificación de la
+resolución
+Comprobante de la
+notificación al
+sancionado, con firma
+digital, fecha, hora y
+geolocalización.
+Documento
+(generado por el
+sistema)
+Sí No
+Se hereda de la
+diligencia de
+notificación de la
+resolución.
+3. Metadatos de la
+resolución
+Conjunto de datos
+asociados a la
+resolución: tipo, fecha
+de resolución, fecha de
+notificación y estado
+del expediente.
+Datos
+estructurados (no
+documento físico)
+Sí No
+Se vinculan
+automáticamente al
+expediente
+mediante el código
+de adjudicación.
+4.1.8.3. FUNCIONALIDADES DEL MÓDULO O SISTEMA
+NO. FUNCIONALIDAD DESCRIPCIÓN DETALLADA RELEVANCIA / APLICACIÓN
+1. Recepción de la información
+retornada
+Recibe desde Secretaría General la resolución
+firmada, la constancia de notificación y los
+metadatos de la resolución.
+Permite que la IGT obtenga el resultado del
+recurso de forma electrónica e integrada.
+2. Validación automática de la
+información
+Verifica automáticamente la integridad de la
+información recibida y su correspondencia con
+el expediente.
+Asegura que los datos retornados sean
+correctos antes de incorporarlos al expediente.
+3.
+Vinculación al expediente
+mediante código de
+adjudicación
+Asocia automáticamente la información
+recibida al expediente original a través del
+número de adjudicación.
+Garantiza que la resolución se incorpore al
+expediente correcto sin intervención manual.
+4. Actualización del expediente
+digital
+Incorpora la resolución oficial y la constancia
+de notificación al expediente digital.
+Mantiene el expediente completo y actualizado
+con el resultado del recurso.
+5. Registro en el histórico del
+expediente
+Almacena en el historial todas las fechas,
+acciones y resultados de la fase.
+Garantiza la trazabilidad completa del
+expediente y respalda cada actuación.
+6.
+Generación automática de
+tarea de Juicio Ejecutivo,
+Contencioso Administrativo,
+solicitud de exoneración de
+50% de la multa
+Cuando la resolución es "sin lugar" y está
+notificada, crea automáticamente una tarea en
+la bandeja del delegado para iniciar el
+contencioso.
+Enlaza de forma automática con la siguiente
+etapa del proceso y evita omisiones en el
+seguimiento.
+7. Actualización automática del
+estado del expediente
+Cambia el estado del expediente según el
+resultado retornado.
+Mantiene informado al personal sobre la
+situación procesal y habilita la siguiente etapa.
+
+-- 29 of 30 --
+
+DIRECCIÓN DE SISTEMAS DE
+INFORMACIÓN
+ANÁLISIS DE PROCESOS PARA
+GENERACIÓN DE
+REQUERIMIENTOS
+DISI-FO-003
+Versión 01
+Página 30 de 30
+5. ROLES DE USUARIO
+Rol Descripción
+Ventanilla IGT / Recepción de
+documentos
+Recibe e ingresa al sistema el memorial de recurso de revocatoria con sus anexos.
+Notificador Servidor designado para practicar las notificaciones en campo a través de la aplicación móvil, registrando
+firma digital, fecha, hora y geolocalización, tanto de la resolución de sanción como de la resolución del
+recurso.
+Delegado departamental Revisa y traslada del recurso, verifica la integridad de la información, aprueba o rechaza con
+observaciones, autoriza el traslado a Secretaría General y atiende las tareas que el sistema genera, como
+el inicio del Juicio Contencioso Administrativo.
+Secretaría General Recibe el expediente trasladado desde la IGT, da trámite al recurso, puede emitir previo de devolución
+cuando detecta que falta subsanar algo y retorna a la IGT la resolución con sus constancias y metadatos.
+Administrador del sistema Gestiona los catálogos, usuarios, roles y permisos del módulo, y asegura la disponibilidad y el correcto
+funcionamiento del expediente electrónico.
+
+-- 30 of 30 --
+
